@@ -38,8 +38,8 @@ header .wa{margin-left:auto;font-size:15px;text-decoration:none;color:var(--prim
 @media (max-width:899px){nav.main{display:none}}
 
 /* explorer layout: content left, sticky globe right */
-.explorer{display:grid;grid-template-columns:minmax(400px,calc(520px + max(0px,(100vw - 1240px)/2))) 1fr;position:relative}
-.content{padding:56px 40px 96px calc(48px + max(0px,(100vw - 1240px)/2));position:relative;z-index:2;background:linear-gradient(90deg,var(--bg) 82%,transparent)}
+.explorer{max-width:calc(var(--page) + 480px);margin:0 auto;display:grid;grid-template-columns:minmax(400px,calc(520px + max(0px,(min(100vw, var(--page) + 480px) - var(--page))/2))) 1fr;position:relative}
+.content{padding:56px 40px 96px calc(48px + max(0px,(min(100vw, var(--page) + 480px) - var(--page))/2));position:relative;z-index:2;background:linear-gradient(90deg,var(--bg) 82%,transparent)}
 .stage{position:sticky;top:0;height:100vh;height:100dvh;min-height:560px;overflow:hidden}
 .stage .halo{position:absolute;inset:0;background:radial-gradient(circle at 55% 50%,#E0F2FE 0%,rgba(224,242,254,.35) 32%,rgba(255,255,255,0) 60%);pointer-events:none}
 #globe,#flat{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}

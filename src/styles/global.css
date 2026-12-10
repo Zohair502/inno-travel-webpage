@@ -1,5 +1,6 @@
 /* Layout: open editorial storefront — no cards; hairlines, big type, logo colours (shadcn Slate base + Sky primary), scroll-led reveals */
 :root{
+  --page:1240px;          /* content width; grows on very wide screens */
   /* shadcn/Tailwind tokens: base Slate, primary Sky (closest to logo cerulean #0A78B0), deep = logo navy */
   --bg:#FFFFFF;           /* background */
   --bg-2:#F8FAFC;         /* slate-50 */
@@ -25,7 +26,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.02;margin:0;text-wr
 h2{font-size:clamp(34px,5vw,64px)} h3{font-size:22px;letter-spacing:-.015em;line-height:1.2}
 p{margin:0} a{color:inherit}
 :focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:var(--page);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 @media (min-width:800px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
 .muted{color:var(--muted)} .num{font-variant-numeric:tabular-nums}
 .kicker{font-size:15px;color:var(--primary);font-weight:500}
@@ -92,7 +93,7 @@ nav.main .ind{position:absolute;bottom:2px;height:2px;background:var(--primary);
 /* pinned horizontal "ways to travel" */
 .ways{position:relative;overflow:hidden;background:var(--bg-2)}
 .ways-track{display:flex;width:max-content}
-.way{width:100vw;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:96px max(48px,calc((100vw - 1240px)/2 + 48px))}
+.way{width:100vw;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:96px max(48px,calc((100vw - var(--page))/2 + 48px))}
 .way .idx{font-size:15px;color:var(--muted)}
 .way h2{font-size:clamp(44px,6.2vw,92px);letter-spacing:-.045em;line-height:.95;margin:14px 0 22px}
 .way p{font-size:20px;color:var(--muted);max-width:30ch;margin-bottom:32px}
@@ -100,7 +101,7 @@ nav.main .ind{position:absolute;bottom:2px;height:2px;background:var(--primary);
 .way .art img,.way .art canvas{width:100%;height:100%;object-fit:cover;display:block}
 .way .art.arch{border-radius:999px 999px 20px 20px;aspect-ratio:4/5}
 .way .art.flight{border-radius:0;overflow:visible}
-.ways-progress{position:absolute;left:max(48px,calc((100vw - 1240px)/2 + 48px));right:max(48px,calc((100vw - 1240px)/2 + 48px));bottom:40px;height:2px;background:var(--line);z-index:2}
+.ways-progress{position:absolute;left:max(48px,calc((100vw - var(--page))/2 + 48px));right:max(48px,calc((100vw - var(--page))/2 + 48px));bottom:40px;height:2px;background:var(--line);z-index:2}
 .no-pin .ways-track{flex-direction:column;width:auto}.no-pin .way{width:auto;min-height:0;padding-block:72px}.no-pin .ways-progress{display:none}
 .ways-progress i{display:block;height:100%;width:0;background:var(--primary)}
 @media (max-width:860px){
@@ -203,10 +204,10 @@ ol.next li::before{content:counter(n,decimal-leading-zero);color:var(--primary);
 .car-ctl button:disabled{opacity:.35;cursor:default}
 .car-ctl .i-play{display:none}.car-ctl [aria-pressed="true"] .i-play{display:block}.car-ctl [aria-pressed="true"] .i-pause{display:none}
 .embla{overflow:hidden;padding-left:max(20px,env(safe-area-inset-left,0px));touch-action:pan-y pinch-zoom}
-@media (min-width:800px){.embla{padding-left:max(48px,calc((100vw - 1240px)/2 + 48px))}}
+@media (min-width:800px){.embla{padding-left:max(48px,calc((100vw - var(--page))/2 + 48px))}}
 .embla__container{display:flex;touch-action:pan-y pinch-zoom}
 .slide{flex:0 0 min(400px,80vw);margin-right:24px;min-width:0;transform-origin:50% 100%;will-change:transform}
-.slide:last-child{margin-right:max(20px,calc((100vw - 1240px)/2 + 48px))}
+.slide:last-child{margin-right:max(20px,calc((100vw - var(--page))/2 + 48px))}
 .slide a{display:block;text-decoration:none;color:inherit;-webkit-user-drag:none}
 .slide .card{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--bg-2);isolation:isolate}
 .slide .card .pl{position:absolute;inset:0 -14%;will-change:transform}
@@ -319,3 +320,6 @@ body.locked{overflow:hidden}
 .pk-sec,form{scroll-margin-top:110px}
 [hidden]{display:none!important}
 button.ulink{border:0;padding:0 0 3px;font:inherit;font-weight:500;cursor:pointer;background-color:transparent}
+@media (min-width:1800px){:root{--page:1440px}}
+/* very wide screens: keep the carousel inside the page instead of running off to the right */
+@media (min-width:1600px){.embla{max-width:calc(var(--page) - 96px);margin-inline:auto;padding-inline:0}.slide:last-child{margin-right:0}}

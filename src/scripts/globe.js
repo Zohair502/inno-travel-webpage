@@ -226,7 +226,7 @@ async function createGlobe(canvas){
     const spread=Math.max(...vs.map(v=>angBetween(v,cn)));
     let lat=Math.asin(cn[1])/D2R-14,lon=Math.atan2(cn[0],cn[2])/D2R;
     if(!canvas.clientHeight)pending=true;// hidden page view: re-run once the globe is on screen
-    const aspect=canvas.clientHeight?canvas.clientWidth/canvas.clientHeight:1.6,dist=Math.min(7.5,(3.55+spread*2.2)/Math.min(1,aspect*1.15));
+    const aspect=canvas.clientHeight?canvas.clientWidth/canvas.clientHeight:1.6,dist=Math.min(7.5,(3.55+spread*2.2)/Math.min(1,aspect));
     flyTo(lat,lon,dist,first?2600:1500);
     t0=performance.now()+(reduce?-1e6:(first?1500:700));first=false;
   }
