@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../lib/site.js';
+---
+<Base title="Privacy" description="How the InnoTravel website handles the details you type.">
+  <div class="wrap"><div class="narrow" style="padding-bottom:120px">
+    <div class="enq-head"><p class="kicker">Privacy</p><h1>Your details</h1></div>
+    <ol class="next" style="margin-top:40px">
+      <li>This website does not save the details you type into its forms.</li>
+      <li>When you send an enquiry, your details are put into a WhatsApp message on your own device. They reach us only when you press send in WhatsApp.</li>
+      <li>If you choose your passport on a holiday page, your browser remembers it on your device so it can show visa lines. You can clear it with your browser's site data.</li>
+      <li>The website loads its font from Google Fonts.</li>
+      <li>For any question about your data, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</li>
+    </ol>
+  </div></div>
+</Base>

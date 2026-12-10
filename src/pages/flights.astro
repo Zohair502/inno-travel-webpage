@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import tpl from '../components/globe.html?raw';
+---
+<Base title="Flights" nav="flights" description="Flights from any city to anywhere. Send us your route and dates on WhatsApp and we reply with the flights and the best fare we can book.">
+  <section id="gx-host" aria-label="Flight explorer"></section>
+  <template id="gx-tpl" set:html={tpl}></template>
+  <div class="wrap">
+    <div class="pagehead"><p class="kicker">Flights</p><h1 class="split">Send us your flight</h1><p>Tell us where and when, from any city to anywhere. Send it to us on WhatsApp and we reply with the flights and the best fare we can book.</p></div>
+    <form id="flForm" class="flform" novalidate>
+      <div class="grid2"><div class="field"><label for="f-from">From</label><input id="f-from" placeholder="City or airport" spellcheck="false" required></div><div class="field"><label for="f-to">To</label><input id="f-to" placeholder="City or airport" spellcheck="false" required></div></div>
+      <div class="grid2"><div class="field"><label for="f-dep">Departure date</label><input id="f-dep" type="date" required></div><div class="field"><label for="f-ret">Return date <span class="muted">(leave empty for one way)</span></label><input id="f-ret" type="date"></div></div>
+      <div class="grid2"><div class="field"><label for="f-pax">Travellers</label><select id="f-pax"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 or more</option></select></div><div class="field"><label for="f-cab">Cabin</label><select id="f-cab"><option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option></select></div></div>
+      <div class="field"><label for="f-pick">Preferences <span class="muted">(optional: time of day, airline, budget)</span></label><input id="f-pick" placeholder="e.g. morning flight, Emirates if possible"></div>
+      <div class="fl-actions"><button class="btn btn-primary" type="submit">Send on WhatsApp <Icon name="arrow" /></button></div>
+      <p class="muted fl-note" id="flNote" aria-live="polite">We give your request a reference number, and your WhatsApp opens with the message ready to send.</p>
+    </form>
+    <p class="fine">Fares depend on seats when we book. Change and refund rules depend on the fare and are shown in your quote.</p>
+  </div>
+</Base>
+
+<script>
+import { reduce, newRef, waLink } from '../scripts/common.js';
+import { attachAirport } from '../scripts/airports.js';
+import { initGlobe } from '../scripts/globe.js';
+import { url } from '../lib/site.js';
+
+const host = document.getElementById('gx-host'), root = host.attachShadow({ mode: 'open' });
+root.appendChild(document.getElementById('gx-tpl').content.cloneNode(true));
+initGlobe(root, url('globe/')).catch(console.error);
+
+const $ = (id) => document.getElementById(id), v = (id) => $(id).value.trim(), form = $('flForm'), note = $('flNote');
+const from = attachAirport($('f-from')), to = attachAirport($('f-to'));
+const today = new Date().toISOString().slice(0, 10);
+$('f-dep').min = $('f-ret').min = today;
+$('f-dep').addEventListener('change', () => { $('f-ret').min = v('f-dep') || today; });
+const fdate = (d) => new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const miss = ['f-from', 'f-to', 'f-dep'].find((id) => !v(id));
+  if (miss) { note.textContent = 'Please fill in From, To and Departure date.'; $(miss).focus(); return; }
+  if (v('f-ret') && v('f-ret') < v('f-dep')) { note.textContent = 'The return date is before the departure date.'; $('f-ret').focus(); return; }
+  const ref = newRef('IT-F'), ret = v('f-ret');
+  const msg = `Hello InnoTravel, I'd like a flight quote.\nReference: ${ref}\nRoute: ${v('f-from')} to ${v('f-to')} (${ret ? 'return' : 'one way'})\nDepart: ${fdate(v('f-dep'))}` +
+    (ret ? `\nReturn: ${fdate(ret)}` : '') + `\nTravellers: ${v('f-pax')}\nCabin: ${v('f-cab')}` + (v('f-pick') ? `\nPreferences: ${v('f-pick')}` : '');
+  note.textContent = `Reference ${ref}. Opening WhatsApp…`;
+  window.open(waLink(msg), '_blank', 'noopener');
+});
+
+/* the globe's "Send this route to us" fills the form instead of leaving the page */
+host.addEventListener('click', (e) => {
+  const a = e.composedPath()[0]?.closest?.('a[href="#flForm"]'); if (!a) return;
+  e.preventDefault();
+  from.set(root.getElementById('from').dataset.code); to.set(root.getElementById('to').dataset.code);
+  const via = root.querySelector('.opt[data-sel="true"] .air');
+  $('f-pick').value = via && /^Via /.test(via.textContent) ? 'Route idea: 1 stop ' + via.textContent.replace(/^Via/, 'via') : '';
+  form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  $('f-dep').focus({ preventScroll: true });
+});
+</script>

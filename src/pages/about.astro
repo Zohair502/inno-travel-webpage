@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { url, WA, PHONE, EMAIL, ADDRESS, LEGAL, LICENCE } from '../lib/site.js';
+---
+<Base title="About and contact" nav="about" description="Contact InnoTravel on WhatsApp or by email. Office in Deira, Dubai.">
+  <div class="wrap"><div class="narrow">
+    <div class="enq-head"><p class="kicker">About and contact</p><h1 class="split">Talk to us</h1><p class="muted" style="font-size:19px">Holiday packages, flights and UAE experiences, for travellers wherever they live. Every enquiry gets a written quote.</p></div>
+    <ol class="next" style="margin-block:40px">
+      <li><span><b>WhatsApp</b><br><a href={`https://wa.me/${WA}`} target="_blank" rel="noopener">{PHONE}</a></span></li>
+      <li><span><b>Email</b><br><a href={`mailto:${EMAIL}`}>{EMAIL}</a></span></li>
+      <li><span><b>Office</b><br>{ADDRESS}</span></li>
+    </ol>
+    <p class="muted" style="font-size:15px">{LEGAL}, a limited liability company. Travel agency, trade licence {LICENCE}.</p>
+    <div style="margin-block:40px 120px"><a class="btn btn-primary" href={url('enquire/')}>Plan a trip with us <Icon name="arrow" /></a></div>
+  </div></div>
+</Base>
