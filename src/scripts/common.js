@@ -33,7 +33,8 @@ const sheet = document.getElementById('sheet'), mb = document.getElementById('me
 function setSheet(o) {
   const r = mb.getBoundingClientRect();
   sheet.style.setProperty('--mx', r.left + r.width / 2 + 'px'); sheet.style.setProperty('--my', r.top + r.height / 2 + 'px');
-  sheet.classList.toggle('open', o); sheet.toggleAttribute('inert', !o); document.body.classList.toggle('locked', o);
+  sheet.classList.toggle('open', o); sheet.toggleAttribute('inert', !o);
+  document.querySelectorAll('.skip, header.site, main, footer.site').forEach((el) => (el.inert = o)); document.body.classList.toggle('locked', o);
   mb.setAttribute('aria-expanded', o);
   if (o) setTimeout(() => document.getElementById('sheetClose').focus(), reduce ? 0 : 300); else mb.focus({ preventScroll: true });
 }
@@ -41,6 +42,7 @@ mb.addEventListener('click', () => setSheet(true));
 document.getElementById('sheetClose').addEventListener('click', () => setSheet(false));
 sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setSheet(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) setSheet(false); });
+matchMedia('(min-width: 921px)').addEventListener('change', (e) => { if (e.matches && sheet.classList.contains('open')) setSheet(false); });
 
 /* scroll reveals */
 if (!reduce) {
@@ -55,5 +57,10 @@ export function newRef(prefix = 'IT') {
   const d = new Date(), p = (n) => String(n).padStart(2, '0');
   return `${prefix}-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${String(Math.floor(Math.random() * 1e4)).padStart(4, '0')}`;
 }
+// local date (not UTC) as yyyy-mm-dd, for date inputs
+const _d = new Date();
+export const today = `${_d.getFullYear()}-${String(_d.getMonth() + 1).padStart(2, '0')}-${String(_d.getDate()).padStart(2, '0')}`;
+export const badPhone = (s) => (s.match(/\d/g) || []).length < 7;
+export const badEmail = (el) => !!el.value.trim() && !el.checkValidity();
 export const waLink = (text) => `https://wa.me/${WA}?text=` + encodeURIComponent(text);
 export { gsap, ScrollTrigger };

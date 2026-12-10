@@ -21,7 +21,7 @@ import tpl from '../components/globe.html?raw';
 </Base>
 
 <script>
-import { reduce, newRef, waLink } from '../scripts/common.js';
+import { reduce, newRef, waLink, today } from '../scripts/common.js';
 import { attachAirport } from '../scripts/airports.js';
 import { initGlobe } from '../scripts/globe.js';
 import { url } from '../lib/site.js';
@@ -32,17 +32,20 @@ initGlobe(root, url('globe/')).catch(console.error);
 
 const $ = (id) => document.getElementById(id), v = (id) => $(id).value.trim(), form = $('flForm'), note = $('flNote');
 const from = attachAirport($('f-from')), to = attachAirport($('f-to'));
-const today = new Date().toISOString().slice(0, 10);
 $('f-dep').min = $('f-ret').min = today;
 $('f-dep').addEventListener('change', () => { $('f-ret').min = v('f-dep') || today; });
 const fdate = (d) => new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
+form.addEventListener('input', () => delete form.dataset.ref); // same request keeps its reference
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const miss = ['f-from', 'f-to', 'f-dep'].find((id) => !v(id));
   if (miss) { note.textContent = 'Please fill in From, To and Departure date.'; $(miss).focus(); return; }
+  if (v('f-from').toLowerCase() === v('f-to').toLowerCase()) { note.textContent = 'From and To are the same. Please pick two different places.'; $('f-to').focus(); return; }
+  if (v('f-dep') < today) { note.textContent = 'The departure date is in the past.'; $('f-dep').focus(); return; }
   if (v('f-ret') && v('f-ret') < v('f-dep')) { note.textContent = 'The return date is before the departure date.'; $('f-ret').focus(); return; }
-  const ref = newRef('IT-F'), ret = v('f-ret');
+  const ret = v('f-ret');
+  const ref = form.dataset.ref || newRef('IT-F'); form.dataset.ref = ref;
   const msg = `Hello InnoTravel, I'd like a flight quote.\nReference: ${ref}\nRoute: ${v('f-from')} to ${v('f-to')} (${ret ? 'return' : 'one way'})\nDepart: ${fdate(v('f-dep'))}` +
     (ret ? `\nReturn: ${fdate(ret)}` : '') + `\nTravellers: ${v('f-pax')}\nCabin: ${v('f-cab')}` + (v('f-pick') ? `\nPreferences: ${v('f-pick')}` : '');
   note.textContent = `Reference ${ref}. Opening WhatsApp…`;
@@ -55,7 +58,7 @@ host.addEventListener('click', (e) => {
   e.preventDefault();
   from.set(root.getElementById('from').dataset.code); to.set(root.getElementById('to').dataset.code);
   const via = root.querySelector('.opt[data-sel="true"] .air');
-  $('f-pick').value = via && /^Via /.test(via.textContent) ? 'Route idea: 1 stop ' + via.textContent.replace(/^Via/, 'via') : '';
+  if (via && /^Via /.test(via.textContent) && !v('f-pick')) $('f-pick').value = 'Route idea: 1 stop ' + via.textContent.replace(/^Via/, 'via');
   form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   $('f-dep').focus({ preventScroll: true });
 });

@@ -26,19 +26,21 @@ import Icon from '../components/Icon.astro';
 </Base>
 
 <script>
-import { newRef, waLink } from '../scripts/common.js';
+import { newRef, waLink, badPhone, badEmail } from '../scripts/common.js';
 const $ = (id) => document.getElementById(id), v = (id) => $(id).value.trim();
 $('bizForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const bad = ['b-co', 'b-nm', 'b-ph'].find((id) => !v(id));
   if (bad) { $('bizNote').textContent = 'Please add your company, your name and a mobile number.'; $(bad).focus(); return; }
+  if (badPhone(v('b-ph'))) { $('bizNote').textContent = 'Please check the mobile number, with the country code.'; $('b-ph').focus(); return; }
+  if (badEmail($('b-em'))) { $('bizNote').textContent = 'Please check the email address, or leave it empty.'; $('b-em').focus(); return; }
   const ref = newRef('IT-B'), msg = [`Hello InnoTravel, I'd like a business quote.`, `Reference: ${ref}`, `Company: ${v('b-co')}`, `Name: ${v('b-nm')}`, `Mobile: ${v('b-ph')}`,
     v('b-em') && `Email: ${v('b-em')}`, `Need: ${v('b-ty')}`, v('b-px') && `Travellers: ${v('b-px')}`, v('b-tx') && `Details: ${v('b-tx')}`].filter(Boolean).join('\n');
   const link = waLink(msg), box = document.createElement('div');
   box.className = 'sent'; box.setAttribute('role', 'status');
   box.innerHTML = '<p class="kicker">Business enquiry ready</p><h3 style="font-size:28px"></h3><p class="muted">WhatsApp opens with your enquiry ready. Press send so it reaches us, and we reply with a written quote.</p><a class="btn btn-primary" target="_blank" rel="noopener" style="align-self:flex-start">Send on WhatsApp</a>';
   box.querySelector('h3').textContent = `Thanks. Your reference is ${ref}.`; box.querySelector('a').href = link;
-  e.target.replaceWith(box);
+  box.tabIndex = -1; e.target.replaceWith(box); box.focus();
   window.open(link, '_blank', 'noopener');
 });
 </script>

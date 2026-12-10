@@ -80,7 +80,7 @@ function select(i){
   S.sel=i;$root.querySelectorAll('.opt').forEach((li,j)=>{li.dataset.sel=j===i;li.querySelector('.pick').setAttribute('aria-expanded',j===i);});
   const x=S.opts[i],stops=x.path.length-2;
   $('fTime').textContent=hm(x.total);
-  $('fTimeL').textContent=stops?`About this long ${x.air.toLowerCase()}, with a 2 h connection`:'Approximate nonstop flying time';
+  $('fTimeL').textContent=stops?`About this long ${x.air.replace(/^Via/,'via')}, with a 2 h connection`:'Approximate nonstop flying time';
   $('tlAir').textContent=x.air;
   $('tlSum').textContent=stops?`${hm(x.total)} · ${hm(x.lays[0])} in ${AP[x.path[1]].n}`:`${hm(x.total)} · nonstop`;
   // journey bar
@@ -91,7 +91,9 @@ function select(i){
   view.show(x);
 }
 function setRoute(){
-  S.o=$('from').dataset.code||S.o;S.d=$('to').dataset.code||S.d;S.opts=options(S.o,S.d);S.sel=0;
+  const o=$('from').dataset.code||S.o,d=$('to').dataset.code||S.d;
+  if(o===d){acF.set(S.o);acT.set(S.d);return;}// same airport twice: keep the last route
+  S.o=o;S.d=d;S.opts=options(S.o,S.d);S.sel=0;
   $('tFrom').textContent=AP[S.o].n;$('tTo').textContent=AP[S.d].n;
   $('fDist').textContent=fmtKm(km(S.o,S.d)).toLocaleString('en')+' km';
   renderList();select(0);

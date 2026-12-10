@@ -39,9 +39,9 @@ const sections = [['inc', "What's included"], h.days.length && ['days', 'Day by 
         </div>
         {h.days.length > 0 && (
           <div class="pk-sec" id="days"><h2 class="reveal">Day by day</h2>
-            <ol class="timeline" id="tl"><span class="tl-bar" id="tlBar"></span>
-              {h.days.map((t, i) => <li><div class="d">Day {i + 1}</div><div class="t">{t}</div></li>)}
-            </ol></div>
+            <div class="tlw"><span class="tl-bar" id="tlBar"></span><ol class="timeline" id="tl">
+              {h.days.map((t, i) => <li>{h.days.length === h.nights + 1 && <div class="d">Day {i + 1}</div>}<div class="t">{t}</div></li>)}
+            </ol></div></div>
         )}
         <div class="pk-sec" id="visa"><h2 class="reveal">Visa for your passport</h2>
           <div class="visa-pick"><div class="field"><label for="v-pp">Where's your passport from?</label><select id="v-pp" data-cc={h.cc} data-place={h.country}><option value="">Choose passport</option>{PASSPORTS.map(([c, n]) => <option value={c}>{n}</option>)}</select></div><p class="res" id="visaRes" aria-live="polite">Choose your passport to see the visa rules for {h.country}.</p></div>

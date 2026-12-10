@@ -74,7 +74,7 @@ chips.addEventListener('click', (e) => {
   setDest(b.dataset.d); b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' }); filter();
 });
 sel.forEach((s) => s.addEventListener('change', filter));
-$('resClear').addEventListener('click', () => { setDest(''); sel.forEach((s) => (s.value = '')); filter(); });
+$('resClear').addEventListener('click', () => { setDest(''); sel.forEach((s) => (s.value = '')); filter(); chips.querySelector('.chip').focus(); });
 
 /* passport: a visa line on every card, remembered for the holiday pages */
 const pp = $('f-pp');

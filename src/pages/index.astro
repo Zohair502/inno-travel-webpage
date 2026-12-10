@@ -84,9 +84,17 @@ import { gsap, ScrollTrigger, reduce } from '../scripts/common.js';
 if (!reduce) {
   const track = document.getElementById('waysTrack');
   ScrollTrigger.matchMedia({ '(min-width: 861px)': () => {
-    gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#ways', pin: true, scrub: 0.6,
+    const tw = gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#ways', pin: true, scrub: 0.6,
       end: () => '+=' + (track.scrollWidth - innerWidth), invalidateOnRefresh: true,
       onUpdate: (s) => { document.getElementById('waysBar').style.width = s.progress * 100 + '%'; } } });
+    // keyboard: scroll the page to the focused panel instead of letting the browser scroll the pinned track sideways
+    const ways = document.getElementById('ways'), panels = [...track.children];
+    const onFocus = (e) => {
+      const i = panels.findIndex((p) => p.contains(e.target)), st = tw.scrollTrigger; if (i < 0) return;
+      ways.scrollLeft = 0; scrollTo(0, st.start + (i / (panels.length - 1)) * (st.end - st.start));
+    };
+    ways.addEventListener('focusin', onFocus);
+    return () => ways.removeEventListener('focusin', onFocus);
   } });
   gsap.to('#stepsBar', { width: '100%', ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 75%', end: 'bottom 60%', scrub: true } });
   gsap.from('#flightPath', { strokeDashoffset: 1200, ease: 'none', scrollTrigger: { trigger: '#flightPath', start: 'top 90%', end: 'bottom 40%', scrub: true } });
@@ -111,6 +119,8 @@ function tween() {
 }
 const q = () => { if (!raf) raf = requestAnimationFrame(tween); };
 const btns = () => { prev.disabled = !embla.canScrollPrev(); next.disabled = !embla.canScrollNext(); };
+// Embla restarts autoplay after a drag, hover or focus; keep it stopped while the visitor has paused it
+embla.on('autoplay:play', () => { if (pz.getAttribute('aria-pressed') === 'true') setTimeout(() => auto.stop()); }); // the plugin emits before it starts its timer
 embla.on('scroll', q).on('reInit', q).on('resize', q).on('select', btns).on('reInit', btns);
 prev.addEventListener('click', () => embla.scrollPrev()); next.addEventListener('click', () => embla.scrollNext());
 if (!auto) pz.hidden = true;

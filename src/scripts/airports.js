@@ -17,7 +17,7 @@ export const label = (a) => (a[2] || a[1]).split(',')[0].replace(/\s*\(.*$/, '')
 
 export function attachAirport(inp, onPick) {
   const wrap = inp.parentNode, ul = document.createElement('ul'); let res = [], act = -1;
-  ul.className = 'ac-list'; ul.setAttribute('role', 'listbox'); ul.id = inp.id + '-list'; ul.hidden = true; wrap.appendChild(ul); wrap.classList.add('ac');
+  ul.className = 'ac-list'; ul.tabIndex = -1; ul.setAttribute('role', 'listbox'); ul.id = inp.id + '-list'; ul.hidden = true; wrap.appendChild(ul); wrap.classList.add('ac');
   inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', ul.id); inp.autocomplete = 'off';
   const close = () => { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); act = -1; };
   const hi = (i) => { act = i; [...ul.children].forEach((li, j) => li.setAttribute('aria-selected', j === i)); if (i >= 0) inp.setAttribute('aria-activedescendant', ul.children[i].id); };
@@ -26,7 +26,7 @@ export function attachAirport(inp, onPick) {
     res = search(inp.value); ul.innerHTML = '';
     if (!res.length) {
       if (!inp.value.trim()) return close();
-      const li = document.createElement('li'); li.className = 'ac-none'; li.textContent = 'No airport found. You can still type any city.'; ul.appendChild(li); ul.hidden = false; return;
+      const li = document.createElement('li'); li.className = 'ac-none'; li.setAttribute('role', 'option'); li.setAttribute('aria-disabled', 'true'); li.textContent = 'No airport found. You can still type any city.'; ul.appendChild(li); ul.hidden = false; return;
     }
     res.forEach((a, i) => {
       const li = document.createElement('li'); li.id = ul.id + '-' + i; li.setAttribute('role', 'option');

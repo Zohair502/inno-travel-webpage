@@ -213,7 +213,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "andalucia-olive-oil-route",
@@ -242,7 +242,7 @@
    "Departure"
   ],
   "min": 15,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "san-fermin-in-pamplona",
@@ -270,7 +270,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for July 2027."
+  "note": "Departures until July 2027."
  },
  {
   "slug": "las-fallas-in-valencia",
@@ -299,7 +299,7 @@
    "Departure – 20th March"
   ],
   "min": 2,
-  "note": "Valid for March 2026 and March 2027."
+  "note": "Departures until March 2027."
  },
  {
   "slug": "la-tomatina-and-the-east-coast",
@@ -328,7 +328,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for August 2027."
+  "note": "Departures until August 2027."
  },
  {
   "slug": "ignatian-way-bilbao-to-barcelona",
@@ -355,7 +355,7 @@
    "Departure"
   ],
   "min": 15,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "marian-route-fatima-lourdes-and-montserrat",
@@ -386,7 +386,7 @@
    "Departure"
   ],
   "min": 15,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "camino-de-santiago-from-leon-350-km",
@@ -445,7 +445,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "andalucia-madrid-and-morocco",
@@ -475,7 +475,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "stargazing-in-tenerife-and-la-palma",
@@ -503,7 +503,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "birdwatching-in-seville-ronda-and-tarifa",
@@ -528,7 +528,7 @@
    "Departure"
   ],
   "min": 4,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "whale-watching-in-tarifa-and-tenerife",
@@ -554,7 +554,7 @@
    "Departure"
   ],
   "min": 4,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "madrid-or-barcelona-marathon",
@@ -632,7 +632,7 @@
    "Departure"
   ],
   "min": 6,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "barcelona-valencia-and-madrid",
@@ -658,7 +658,7 @@
    "Departure"
   ],
   "min": 6,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "barcelona-to-madrid-via-andalucia",
@@ -686,7 +686,7 @@
    "Departure"
   ],
   "min": 6,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "barcelona-to-the-basque-country-and-rioja",
@@ -704,7 +704,7 @@
   "trending": false,
   "days": [],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "madrid-andalucia-and-valencia",
@@ -720,12 +720,9 @@
   "alt": "Arched colonnade at Plaza de España, Seville",
   "meta": "9 nights · Self drive",
   "trending": false,
-  "days": [
-   "Arrival in Madrid",
-   "Cordoba"
-  ],
+  "days": [],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "ribera-del-duero-and-haro-wine-country",
@@ -743,7 +740,7 @@
   "trending": false,
   "days": [],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "madrid-malaga-seville-and-lisbon",
@@ -772,7 +769,7 @@
    "Sintra & Cascais visit"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "porto-lisbon-and-the-azores",
@@ -799,7 +796,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "barcelona-mallorca-and-seville",
@@ -825,7 +822,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "madrid-seville-valencia-and-barcelona",
@@ -853,7 +850,7 @@
    "Departure"
   ],
   "min": 15,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "enjoy-madrid",
@@ -877,7 +874,7 @@
    "Departure"
   ],
   "min": 15,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "madrid-andalucia-and-barcelona",
@@ -904,7 +901,7 @@
    "Departure"
   ],
   "min": 15,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "barcelona-andalucia-and-levante",
@@ -930,7 +927,7 @@
    "Valencia-Barcelona"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "all-spain",
@@ -965,7 +962,7 @@
    "Departure from Madrid"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "andalucia-and-the-mediterranean-coast",
@@ -995,7 +992,7 @@
    "Departure from Madrid"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "shopping-in-barcelona",
@@ -1021,7 +1018,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "shopping-in-madrid",
@@ -1046,7 +1043,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "al-andalus-train-seville-and-granada",
@@ -1064,7 +1061,7 @@
   "trending": false,
   "days": [],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "transcantabrico-train-san-sebastian-to-santiago",
@@ -1093,7 +1090,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "barcelona-madrid-seville-and-lisbon",
@@ -1122,7 +1119,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "spain-and-portugal-grand-tour",
@@ -1156,7 +1153,7 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "madrid-to-barcelona-along-the-coast",
@@ -1183,14 +1180,10 @@
    "Valencia visit",
    "From Valencia to Barcelona",
    "Montserrat excursion",
-   "Departure",
-   "From Porto to Lisbon",
-   "Lisbon visit",
-   "Sintra & Cascais excursion",
    "Departure"
   ],
   "min": 2,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "madrid-andalucia-valencia-and-barcelona",
@@ -1220,7 +1213,7 @@
    "Departure"
   ],
   "min": 15,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "barcelona-valencia-andalucia-and-madrid",
@@ -1248,7 +1241,7 @@
    "Departure"
   ],
   "min": 15,
-  "note": "Valid for October 2027."
+  "note": "Departures until October 2027."
  },
  {
   "slug": "new-years-eve-dinner-cruise",
