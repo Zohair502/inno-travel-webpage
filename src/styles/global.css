@@ -132,7 +132,7 @@ footer.site .h{font-size:14px;font-weight:600}
 /* ---------- FLIGHTS ---------- */
 .pagehead{padding-block:72px 40px;display:flex;flex-direction:column;gap:20px}
 .pagehead h1,.pagehead h2{font-size:clamp(44px,7vw,96px);letter-spacing:-.045em;line-height:.95}
-.pagehead p{max-width:52ch;font-size:19px;color:var(--muted)}
+.pagehead p:not(.kicker){max-width:52ch;font-size:19px;color:var(--muted)}
 .tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);position:relative;overflow-x:auto;margin-bottom:8px}
 .tabs button{font:500 16px var(--font);background:none;border:0;color:var(--muted);padding:14px 0;cursor:pointer;white-space:nowrap}
 .tabs button[aria-pressed="true"]{color:var(--fg)}
@@ -323,3 +323,44 @@ button.ulink{border:0;padding:0 0 3px;font:inherit;font-weight:500;cursor:pointe
 @media (min-width:1800px){:root{--page:1440px}}
 /* very wide screens: keep the carousel inside the page instead of running off to the right */
 @media (min-width:1600px){.embla{max-width:calc(var(--page) - 96px);margin-inline:auto;padding-inline:0}.slide:last-child{margin-right:0}}
+.lead{font-size:19px}.strip-wrap{padding-block:24px 120px}.end-cta{margin-block:40px 120px}.end-pad{padding-bottom:120px}
+.pk-intro{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.3;max-width:30ch;margin-bottom:88px}
+
+/* ---------- tablets and phones: cap the tall visuals ---------- */
+@media (max-width:860px){
+  .hero-photo{max-height:min(520px,46vh);max-height:min(520px,46svh)}
+  .way .art,.way .art.flight{max-width:min(64vw,320px);justify-self:start}
+}
+@media (max-width:900px){.pk-top .ph{width:100%;max-height:44vh;max-height:44svh}}
+
+/* ---------- phones: one type and spacing scale ---------- */
+@media (max-width:600px){
+  body{font-size:16px;line-height:1.55}
+  header.site .wrap{min-height:60px}.logo{min-height:44px}.logo img{height:36px}
+  h2{font-size:28px}
+  .hero{padding-top:16px}
+  .hero h1{font-size:clamp(34px,9.6vw,44px)}
+  .hero-row{gap:24px;margin-top:18px}.hero-row .copy{gap:20px}
+  .hero-row .copy p,.way p,.pagehead p:not(.kicker){font-size:17px}
+  .sec{padding-block:48px}.sec-head{margin-bottom:28px}
+  .slide{flex-basis:74vw;margin-right:16px}
+  .slide .cap{padding:64px 20px 18px}.slide .cap h3{font-size:21px}.slide .cap .f{flex-wrap:wrap;gap:0 12px}.slide .cap .f>*{white-space:nowrap}
+  .slide.end .card{padding:24px}.slide.end h3{font-size:24px}
+  .way{padding-block:44px;gap:22px}.way h2{font-size:34px;margin:10px 0 14px}.way p{margin-bottom:22px}
+  .steps{margin-top:36px;gap:28px}.step .n{font-size:48px}.step h3{font-size:20px;margin:14px 0 6px}
+  footer.site{padding-block:48px calc(40px + env(safe-area-inset-bottom,0px))}
+  footer.site ul{gap:0}footer.site ul a{display:block;padding:11px 0}
+  .pagehead{padding-block:28px 20px;gap:12px}.pagehead h1,.pagehead h2{font-size:clamp(32px,9vw,40px)}
+  .enq-head{padding-top:28px}.enq-head h1,.done h1,.pk-top h1{font-size:clamp(30px,8.4vw,36px)}
+  .filters{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.filters::-webkit-scrollbar{display:none}.filters .field{flex:none}.filters .field select{width:auto}
+  .lib{gap:32px;padding-bottom:64px}.pkg a{gap:14px}.pkg .pimg{aspect-ratio:3/2;border-radius:18px}.pkg h3,.svc h3{font-size:21px}
+  .pk-top{gap:20px}.pk-top .ph{aspect-ratio:16/10}
+  .facts{margin-top:18px;gap:6px 24px}.facts b{font-size:17px;line-height:1.35}
+  .buyline{margin-top:20px;padding-top:18px}.buyline .price{font-size:28px;line-height:1.2}
+  .pk-body{padding-block:40px}.pk-sec{padding-bottom:56px}.pk-sec h2{font-size:26px;margin-bottom:18px}
+  .timeline .t{font-size:17px}
+  form.enq{padding-bottom:64px}.biz-form{padding-block:48px}.fine{padding-bottom:56px}.done{padding-block:48px 64px}
+  .ulink{padding-top:11px}
+  .sheet nav{margin-top:24px}.sheet nav a{font-size:clamp(30px,8.6vw,40px)}
+  .lead{font-size:17px}.strip-wrap{padding-bottom:56px}.pk-intro{font-size:20px;margin-bottom:48px}.end-cta{margin-bottom:64px}.end-pad{padding-bottom:64px}
+}

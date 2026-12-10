@@ -9,7 +9,7 @@ const names = Object.fromEntries(holidays.map((h) => [h.slug, `${h.name} (${h.co
   <script type="application/json" id="hol" set:html={JSON.stringify(names)}></script>
   <div class="wrap"><div class="narrow">
     <section id="ask">
-      <div class="enq-head"><p class="kicker">Enquiry</p><h1>Plan a trip with us</h1><p class="muted" style="font-size:19px">Takes about a minute. We reply with a written quote.</p></div>
+      <div class="enq-head"><p class="kicker">Enquiry</p><h1>Plan a trip with us</h1><p class="muted lead" >Takes about a minute. We reply with a written quote.</p></div>
       <div class="chosen" id="chosen" hidden><span class="r" id="chosenName"></span><a class="ulink" href={url('holidays/')} style="margin-left:auto;font-size:15px">Change</a></div>
       <form class="enq" id="enqForm" novalidate>
         <div class="field" id="whereF"><label for="e-where">Where would you like to go?</label><input id="e-where" placeholder="e.g. Georgia, or a few countries in Europe"></div>
