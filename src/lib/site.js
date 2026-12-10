@@ -1,5 +1,5 @@
-export const WA = '971544415203';
-export const PHONE = '+971 54 441 5203';
+export const WA = '971558268417';
+export const PHONE = '+971 55 826 8417';
 export const EMAIL = 'ops@inno.travel';
 export const ADDRESS = 'Office B-27, Al Muteena, Deira, Dubai';
 export const LEGAL = 'I N N O TRAVELS L.L.C';
