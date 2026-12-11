@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { url, WA, PHONE, EMAIL } from '../lib/site.js';
+const { title, description = 'Holiday packages, flights and UAE experiences, for travellers wherever they live.', nav = '' } = Astro.props;
+const links = [['holidays/', 'Holidays', 'holidays'], ['flights/', 'Flights', 'flights'], ['holidays/new-years-eve-dinner-cruise/', 'UAE experiences', 'uae'], ['business/', 'Business', 'business'], ['about/', 'About', 'about']];
+const wa = `https://wa.me/${WA}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{title ? `${title} | InnoTravel` : 'InnoTravel | Holidays around the world'}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href={url('img/logo.svg')} type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+  <slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site" id="hdr">
+  <div class="wrap">
+    <a class="logo" href={url()} aria-label="InnoTravel home"><img class="ll" src={url('img/logo.svg')} alt="InnoTravel"></a>
+    <nav class="main" aria-label="Main">
+      {links.map(([h, t, k]) => <a href={url(h)} aria-current={nav === k ? 'page' : undefined}>{t}</a>)}
+      <span class="ind" aria-hidden="true"></span>
+    </nav>
+    <div class="hdr-right">
+      <a class="circle" href={wa} target="_blank" rel="noopener" aria-label={`WhatsApp ${PHONE}`}><Icon name="chat" size={20} /></a>
+      <a class="btn btn-primary btn-sm" href={url('enquire/')}>Enquire <Icon name="arrow" /></a>
+      <button class="circle menu" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><Icon name="menu" size={22} /></button>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="top"><a class="logo" href={url()} aria-label="InnoTravel home"><img class="ll" src={url('img/logo.svg')} alt="InnoTravel" style="height:38px"></a>
+    <button class="circle" type="button" id="sheetClose" aria-label="Close menu"><Icon name="close" size={22} /></button></div>
+  <nav aria-label="Menu">{links.map(([h, t, k]) => <a href={url(h)} aria-current={nav === k ? 'page' : undefined}>{t}</a>)}</nav>
+  <div class="foot"><a class="btn btn-primary" href={url('enquire/')}>Enquire</a><a class="btn btn-soft" href={wa} target="_blank" rel="noopener"><Icon name="chat" size={20} /> WhatsApp</a></div>
+</div>
+
+<main id="main"><slot /></main>
+
+<footer class="site">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:16px"><a class="logo" href={url()} aria-label="InnoTravel home"><img class="ll" src={url('img/logo.svg')} alt="InnoTravel" style="height:52px"></a><p class="muted" style="font-size:15px;max-width:32ch">Holiday packages, flights and UAE experiences, for travellers wherever they live.</p><p class="num" style="font-size:15px"><a href={wa} target="_blank" rel="noopener">WhatsApp {PHONE}</a><br><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></div>
+    <div><div class="h">Travel</div><ul><li><a href={url('holidays/')}>Holiday packages</a></li><li><a href={url('flights/')}>Flights</a></li><li><a href={url('holidays/new-years-eve-dinner-cruise/')}>UAE experiences</a></li></ul></div>
+    <div><div class="h">Company</div><ul><li><a href={url('business/')}>For business</a></li><li><a href={url('about/')}>About and contact</a></li><li><a href={url('privacy/')}>Privacy</a></li></ul></div>
+  </div>
+</footer>
+<script>import '../scripts/common.js';</script>
+</body>
+</html>

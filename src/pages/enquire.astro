@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import holidays from '../data/holidays.json';
+import { url } from '../lib/site.js';
+const names = Object.fromEntries(holidays.map((h) => [h.slug, `${h.name} (${h.country})`]));
+---
+<Base title="Enquire" description="Tell us about your trip and we reply with a written quote.">
+  <script type="application/json" id="hol" set:html={JSON.stringify(names)}></script>
+  <div class="wrap"><div class="narrow">
+    <section id="ask">
+      <div class="enq-head"><p class="kicker">Enquiry</p><h1>Plan a trip with us</h1><p class="muted lead" >Takes about a minute. We reply with a written quote.</p></div>
+      <div class="chosen" id="chosen" hidden><span class="r" id="chosenName"></span><a class="ulink" href={url('holidays/')} style="margin-left:auto;font-size:15px">Change</a></div>
+      <form class="enq" id="enqForm" novalidate>
+        <div class="field" id="whereF"><label for="e-where">Where would you like to go?</label><input id="e-where" placeholder="e.g. Georgia, or a few countries in Europe"></div>
+        <div class="grid2"><div class="field"><label for="e-dep">Departure date</label><input id="e-dep" type="date"></div><div class="field"><label for="e-ret">Return date</label><input id="e-ret" type="date"></div></div>
+        <label class="check" for="e-flex"><input type="checkbox" id="e-flex" checked> My dates can move a few days</label>
+        <div class="grid2"><div class="field"><label for="e-pax">Travellers</label><select id="e-pax"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 or more</option></select></div><div class="field"><label for="e-city">Flying from <span class="muted">(optional)</span></label><input id="e-city" placeholder="Your city, if you need flights"></div></div>
+        <div class="grid2"><div class="field"><label for="e-name">Full name</label><input id="e-name" autocomplete="name" required></div><div class="field"><label for="e-ph">Mobile (WhatsApp)</label><input id="e-ph" type="tel" inputmode="tel" autocomplete="tel" required></div></div>
+        <div class="field"><label for="e-em">Email <span class="muted">(optional)</span></label><input id="e-em" type="email" autocomplete="email"></div>
+        <div class="field"><label for="e-tx">Anything else? <span class="muted">(optional)</span></label><textarea id="e-tx"></textarea></div>
+        <label class="check" for="e-ok"><input type="checkbox" id="e-ok" required> InnoTravel can contact me about this enquiry. <a href={url('privacy/')}>Privacy</a></label>
+        <p class="muted" id="enqNote" aria-live="polite"></p>
+        <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send on WhatsApp <Icon name="arrow" /></button>
+      </form>
+    </section>
+    <section class="done" id="done" hidden tabindex="-1">
+      <p class="kicker">Enquiry ready</p>
+      <h1 id="doneH">Thanks. Your enquiry is ready.</h1>
+      <div class="refline"><div><div class="muted" style="font-size:14px">Your reference</div><b class="num" id="ref"></b></div><button class="btn btn-line btn-sm" type="button" id="copyRef" style="margin-left:auto">Copy</button></div>
+      <ol class="next"><li>WhatsApp opens with your enquiry and reference ready. Press send so it reaches us.</li><li>We reply with a written quote.</li><li>Nothing is booked or charged until you confirm.</li></ol>
+      <div style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center"><a class="btn btn-primary" id="waBtn" target="_blank" rel="noopener"><Icon name="chat" size={20} /> Send on WhatsApp</a><button class="ulink" type="button" id="editBtn">Change my enquiry</button><a class="ulink" href={url()}>Back to home</a></div>
+    </section>
+  </div></div>
+</Base>
+
+<script>
+import { newRef, waLink, today, badPhone, badEmail } from '../scripts/common.js';
+const $ = (id) => document.getElementById(id), v = (id) => $(id).value.trim();
+const names = JSON.parse($('hol').textContent), slug = new URLSearchParams(location.search).get('h'), trip = Object.hasOwn(names, slug || '') ? names[slug] : '';
+if (trip) { $('chosen').hidden = false; $('chosenName').textContent = trip; $('whereF').hidden = true; }
+$('e-dep').min = $('e-ret').min = today;
+$('e-dep').addEventListener('change', () => { $('e-ret').min = v('e-dep') || today; });
+const fdate = (d) => new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+$('enqForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const bad = ['e-name', 'e-ph', 'e-ok'].find((id) => (id === 'e-ok' ? !$(id).checked : !v(id)));
+  ['e-name', 'e-ph'].forEach((id) => $(id).setAttribute('aria-invalid', !v(id)));
+  if (bad) { $('enqNote').textContent = 'Please add your name and mobile number, and tick the box so we can contact you.'; $(bad).focus(); return; }
+  if (badPhone(v('e-ph'))) { $('enqNote').textContent = 'Please check your mobile number, with the country code.'; $('e-ph').focus(); return; }
+  if (badEmail($('e-em'))) { $('enqNote').textContent = 'Please check your email address, or leave it empty.'; $('e-em').focus(); return; }
+  if (v('e-dep') && v('e-dep') < today) { $('enqNote').textContent = 'The departure date is in the past.'; $('e-dep').focus(); return; }
+  if (v('e-ret') && v('e-dep') && v('e-ret') < v('e-dep')) { $('enqNote').textContent = 'The return date is before the departure date.'; $('e-ret').focus(); return; }
+  const ref = newRef(), lines = [`Hello InnoTravel, I'd like a quote.`, `Reference: ${ref}`, `Trip: ${trip || v('e-where') || 'Not sure yet'}`,
+    v('e-dep') && `Depart: ${fdate(v('e-dep'))}`, v('e-ret') && `Return: ${fdate(v('e-ret'))}`, $('e-flex').checked && 'My dates can move a few days',
+    `Travellers: ${v('e-pax')}`, v('e-city') && `Flying from: ${v('e-city')}`, `Name: ${v('e-name')}`, `Mobile: ${v('e-ph')}`, v('e-em') && `Email: ${v('e-em')}`, v('e-tx') && `Notes: ${v('e-tx')}`];
+  const link = waLink(lines.filter(Boolean).join('\n'));
+  $('ref').textContent = ref; $('waBtn').href = link; $('doneH').textContent = `Thanks, ${v('e-name').split(' ')[0]}. Your enquiry is ready.`;
+  $('ask').hidden = true; $('done').hidden = false; scrollTo(0, 0); $('done').focus();
+  window.open(link, '_blank', 'noopener');
+});
+$('editBtn').addEventListener('click', () => { $('done').hidden = true; $('ask').hidden = false; $('e-name').focus(); });
+$('copyRef').addEventListener('click', () => {
+  const b = $('copyRef');
+  navigator.clipboard?.writeText($('ref').textContent).then(() => (b.textContent = 'Copied'), () => (b.textContent = 'Select to copy')) ?? (b.textContent = 'Select to copy');
+});
+</script>

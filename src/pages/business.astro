@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="For business" nav="business" description="Group and mass ticketing, corporate travel, team trips and events, with one contact and every quote in writing.">
+  <div class="wrap">
+    <div class="pagehead"><p class="kicker">InnoTravel for business</p><h1 class="split">Travel for teams, groups and events.</h1><p>One contact for group tickets, company travel and team trips, with every quote in writing.</p></div>
+    <ul class="svc">
+      <li class="reveal"><span class="n">01</span><h3>Group and mass ticketing</h3><p>Fares for people travelling together, from a family wedding to a whole workforce.</p></li>
+      <li class="reveal"><span class="n">02</span><h3>Corporate travel</h3><p>Flights and hotels for your staff, arranged by one team that knows your policy.</p></li>
+      <li class="reveal"><span class="n">03</span><h3>Team trips and offsites</h3><p>A planned trip for your team, from a weekend away to a full programme.</p></li>
+      <li class="reveal"><span class="n">04</span><h3>Events and conferences</h3><p>Travel and hotels for the people attending your event.</p></li>
+    </ul>
+    <div class="biz-form">
+      <div class="reveal"><h2>Ask for a business quote</h2><p class="muted lead" style="margin-top:18px;max-width:34ch">Tell us what you need. We reply with a written quote, and nothing is booked until you approve it.</p></div>
+      <form id="bizForm" novalidate>
+        <div class="grid2"><div class="field"><label for="b-co">Company</label><input id="b-co" autocomplete="organization" required></div><div class="field"><label for="b-nm">Your name</label><input id="b-nm" autocomplete="name" required></div></div>
+        <div class="grid2"><div class="field"><label for="b-em">Work email <span class="muted">(optional)</span></label><input id="b-em" type="email" autocomplete="email"></div><div class="field"><label for="b-ph">Mobile (WhatsApp)</label><input id="b-ph" type="tel" inputmode="tel" autocomplete="tel" required></div></div>
+        <div class="grid2"><div class="field"><label for="b-ty">What do you need?</label><select id="b-ty"><option>Group or mass ticketing</option><option>Corporate travel</option><option>Team trip or offsite</option><option>Event or conference</option></select></div><div class="field"><label for="b-px">Number of travellers</label><input id="b-px" inputmode="numeric"></div></div>
+        <div class="field"><label for="b-tx">Dates, destinations and anything else</label><textarea id="b-tx"></textarea></div>
+        <p class="muted" id="bizNote" aria-live="polite"></p>
+        <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send on WhatsApp <Icon name="arrow" /></button>
+      </form>
+    </div>
+  </div>
+</Base>
+
+<script>
+import { newRef, waLink, badPhone, badEmail } from '../scripts/common.js';
+const $ = (id) => document.getElementById(id), v = (id) => $(id).value.trim();
+$('bizForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const bad = ['b-co', 'b-nm', 'b-ph'].find((id) => !v(id));
+  if (bad) { $('bizNote').textContent = 'Please add your company, your name and a mobile number.'; $(bad).focus(); return; }
+  if (badPhone(v('b-ph'))) { $('bizNote').textContent = 'Please check the mobile number, with the country code.'; $('b-ph').focus(); return; }
+  if (badEmail($('b-em'))) { $('bizNote').textContent = 'Please check the email address, or leave it empty.'; $('b-em').focus(); return; }
+  const ref = newRef('IT-B'), msg = [`Hello InnoTravel, I'd like a business quote.`, `Reference: ${ref}`, `Company: ${v('b-co')}`, `Name: ${v('b-nm')}`, `Mobile: ${v('b-ph')}`,
+    v('b-em') && `Email: ${v('b-em')}`, `Need: ${v('b-ty')}`, v('b-px') && `Travellers: ${v('b-px')}`, v('b-tx') && `Details: ${v('b-tx')}`].filter(Boolean).join('\n');
+  const link = waLink(msg), box = document.createElement('div');
+  box.className = 'sent'; box.setAttribute('role', 'status');
+  box.innerHTML = '<p class="kicker">Business enquiry ready</p><h3 style="font-size:28px"></h3><p class="muted">WhatsApp opens with your enquiry ready. Press send so it reaches us, and we reply with a written quote.</p><a class="btn btn-primary" target="_blank" rel="noopener" style="align-self:flex-start">Send on WhatsApp</a>';
+  box.querySelector('h3').textContent = `Thanks. Your reference is ${ref}.`; box.querySelector('a').href = link;
+  box.tabIndex = -1; e.target.replaceWith(box); box.focus();
+  window.open(link, '_blank', 'noopener');
+});
+</script>

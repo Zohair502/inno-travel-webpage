@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import holidays from '../../data/holidays.json';
+import { PASSPORTS } from '../../scripts/visa.js';
+import { url, aed, WA } from '../../lib/site.js';
+export const getStaticPaths = () => holidays.map((h) => ({ params: { slug: h.slug }, props: { h } }));
+const { h } = Astro.props;
+const basis = h.uae ? 'per person' : 'per person from, double room';
+const ask = `https://wa.me/${WA}?text=` + encodeURIComponent(`Hello InnoTravel, I'm interested in "${h.name}" (${h.country}).`);
+const sections = [['inc', "What's included"], h.days.length && ['days', 'Day by day'], ['visa', 'Visa'], ['price', 'Price and conditions']].filter(Boolean);
+---
+<Base title={h.name} nav={h.uae ? 'uae' : 'holidays'} description={`${h.name}, ${h.country}: ${h.meta}. From ${aed(h.price)} per person.`}>
+  <div class="wrap">
+    <div class="pk-top">
+      <div class="ph"><img src={url(`img/${h.img}.jpg`)} data-par="1" alt={h.alt}></div>
+      <div>
+        <p class="kicker">{h.uae ? 'UAE experiences' : 'Holiday packages'} · {h.country}</p>
+        <h1 class="split" style="margin-top:14px">{h.name}</h1>
+        <div class="facts">
+          <div><span>Duration</span><b>{h.nights ? `${h.nights} nights` : '3 hours'}</b></div>
+          <div><span>Where</span><b>{h.country}</b></div>
+          <div><span>Travellers</span><b>{h.min > 1 ? `From ${h.min}` : 'Any number'}</b></div>
+        </div>
+        <div class="buyline"><div class="price num">{aed(h.price)}<small>{basis}</small></div><a class="btn btn-primary" href={url(`enquire/?h=${h.slug}`)}>Enquire <Icon name="arrow" /></a><a class="circle" href={ask} target="_blank" rel="noopener" aria-label="Ask on WhatsApp"><Icon name="chat" size={20} /></a></div>
+      </div>
+    </div>
+    <div class="pk-body">
+      <nav class="side" aria-label="On this page">{sections.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+      <div>
+        <p class="reveal pk-intro">{h.intro || `${h.meta}.`} {!h.uae && 'We can add flights from your city.'}</p>
+        <div class="pk-sec" id="inc"><h2 class="reveal">What's included</h2>
+          {h.inc ? (
+            <div class="two">
+              <ul class="inc">{h.inc.map((t) => <li><Icon name="check" /><span>{t}</span></li>)}</ul>
+              <ul class="inc muted">{h.exc.map((t) => <li><Icon name="minus" /><span>{t}</span></li>)}</ul>
+            </div>
+          ) : <p class="muted" style="max-width:60ch;font-size:18px">Hotels, transfers and the tours in the day plan below. Your written quote lists exactly what's included for your dates. International flights are not included, and we can quote them from your city.</p>}
+        </div>
+        {h.days.length > 0 && (
+          <div class="pk-sec" id="days"><h2 class="reveal">Day by day</h2>
+            <div class="tlw"><span class="tl-bar" id="tlBar"></span><ol class="timeline" id="tl">
+              {h.days.map((t, i) => <li>{h.days.length === h.nights + 1 && <div class="d">Day {i + 1}</div>}<div class="t">{t}</div></li>)}
+            </ol></div></div>
+        )}
+        <div class="pk-sec" id="visa"><h2 class="reveal">Visa for your passport</h2>
+          <div class="visa-pick"><div class="field"><label for="v-pp">Where's your passport from?</label><select id="v-pp" data-cc={h.cc} data-place={h.country}><option value="">Choose passport</option>{PASSPORTS.map(([c, n]) => <option value={c}>{n}</option>)}</select></div><p class="res" id="visaRes" aria-live="polite">Choose your passport to see the visa rules for {h.country}.</p></div>
+          <p class="muted" style="margin-top:20px;font-size:15px;max-width:60ch">This is a guide. We help with visas for every nationality and check the rules for each traveller before you book.</p></div>
+        <div class="pk-sec" id="price"><h2 class="reveal">Price and conditions</h2>
+          <p class="muted" style="max-width:60ch;font-size:18px">From {aed(h.price)} {h.uae ? 'per person' : 'per person, sharing a double room'}. {h.note} {h.min > 1 && `Minimum ${h.min} travellers.`} Your quote shows the exact price and payment terms, and nothing is booked until you confirm.</p>
+          <div style="margin-top:36px"><a class="btn btn-primary" href={url(`enquire/?h=${h.slug}`)}>Enquire about this {h.uae ? 'cruise' : 'trip'} <Icon name="arrow" /></a></div></div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+import { ScrollTrigger, reduce } from '../../scripts/common.js';
+import { visa } from '../../scripts/visa.js';
+
+const tl = document.getElementById('tl');
+if (tl && !reduce) {
+  const items = tl.querySelectorAll('li'), bar = document.getElementById('tlBar');
+  ScrollTrigger.create({ trigger: tl, start: 'top 60%', end: 'bottom 60%', scrub: true, onUpdate: (s) => {
+    bar.style.height = s.progress * (tl.offsetHeight - 20) + 'px';
+    const n = Math.ceil(s.progress * items.length); items.forEach((li, i) => li.classList.toggle('on', i < n));
+  } });
+}
+const pp = document.getElementById('v-pp'), res = document.getElementById('visaRes');
+function show() {
+  try { localStorage.setItem('pp', pp.value); } catch {}
+  const v = visa(pp.value, pp.dataset.cc);
+  res.textContent = v ? `${v.text} for ${pp.dataset.place}.` : `Choose your passport to see the visa rules for ${pp.dataset.place}.`;
+}
+pp.addEventListener('change', show);
+try { pp.value = localStorage.getItem('pp') || ''; } catch {}
+if (pp.value) show();
+</script>

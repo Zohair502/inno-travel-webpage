@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site.js';
+---
+<Base title="Page not found">
+  <div class="wrap"><div class="narrow done">
+    <p class="kicker">Page not found</p><h1>This page isn't here.</h1>
+    <p class="muted lead">It may have moved. Try our <a class="ulink" href={url('holidays/')}>holidays</a> or <a class="ulink" href={url()}>the home page</a>.</p>
+  </div></div>
+</Base>
