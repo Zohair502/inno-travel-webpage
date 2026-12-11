@@ -364,3 +364,4 @@ button.ulink{border:0;padding:0 0 3px;font:inherit;font-weight:500;cursor:pointe
   .sheet nav{margin-top:24px}.sheet nav a{font-size:clamp(30px,8.6vw,40px)}
   .lead{font-size:17px}.strip-wrap{padding-bottom:56px}.pk-intro{font-size:20px;margin-bottom:48px}.end-cta{margin-bottom:64px}.end-pad{padding-bottom:64px}
 }
+@media (max-width:920px){header.site.pill{background:var(--bg)}}/* phones: nothing shows through around the pill */
