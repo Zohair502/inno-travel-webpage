@@ -5,7 +5,7 @@ import holidays from '../data/holidays.json';
 import { url } from '../lib/site.js';
 const names = Object.fromEntries(holidays.map((h) => [h.slug, `${h.name} (${h.country})`]));
 ---
-<Base title="Enquire" description="Tell us about your trip and we reply with a written quote.">
+<Base title="Enquire" noindex description="Tell us about your trip and we reply with a written quote.">
   <script type="application/json" id="hol" set:html={JSON.stringify(names)}></script>
   <div class="wrap"><div class="narrow">
     <section id="ask">

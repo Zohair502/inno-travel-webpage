@@ -100,6 +100,7 @@ nav.main .ind{position:absolute;bottom:2px;height:2px;background:var(--primary);
 .way .art{justify-self:center;width:100%;max-width:520px;aspect-ratio:1;position:relative;overflow:hidden;border-radius:50%}
 .way .art img,.way .art canvas{width:100%;height:100%;object-fit:cover;display:block}
 .way .art.arch{border-radius:999px 999px 20px 20px;aspect-ratio:4/5}
+.pk-ended{font-size:18px;font-weight:500;margin:0}
 .way .art.flight{border-radius:0;overflow:visible}
 .earth::before{content:'';position:absolute;inset:9.5%;border-radius:50%;background:var(--tex) center/200% 100%;box-shadow:inset -18px -10px 40px rgba(15,23,42,.35),0 0 0 6px #E0F2FE}
 .earth.live::before{display:none}.earth canvas{position:absolute;inset:0}
@@ -185,6 +186,7 @@ form.enq{display:flex;flex-direction:column;gap:26px;padding-block:36px 112px}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field label{font-size:15px;font-weight:500}
+.pp-note{font-size:13px;margin:2px 0 0;max-width:34ch}
 .field input,.field select{font:400 17px var(--font);color:var(--fg);background:var(--input);border:0;border-radius:14px;padding:14px 16px;min-height:54px;width:100%;transition:box-shadow .2s}
 .field input:focus,.field select:focus{outline:none;box-shadow:0 0 0 2px var(--primary)}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}

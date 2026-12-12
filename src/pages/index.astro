@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import holidays from '../data/holidays.json';
-import { url, aed } from '../lib/site.js';
-const trending = holidays.filter((h) => h.trending);
+import { url, aed, offline, offFrom, AGENCY } from '../lib/site.js';
+const trending = holidays.filter((h) => h.trending && !offline(h));
 const cruise = holidays.find((h) => h.uae);
 ---
-<Base>
+<Base jsonld={{ '@context': 'https://schema.org', ...AGENCY }}>
   <div class="wrap hero">
     <h1 class="split">Holidays around the world, <span class="blue">planned for you.</span></h1>
     <div class="hero-row">
@@ -23,7 +23,7 @@ const cruise = holidays.find((h) => h.uae);
       <div class="car-ctl"><button type="button" id="carPause" aria-pressed="false" aria-label="Pause slideshow"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button><button type="button" class="nav2" id="carPrev" aria-label="Previous holidays"><Icon name="back" /></button><button type="button" class="nav2" id="carNext" aria-label="Next holidays"><Icon name="arrow" /></button></div></div></div>
     <div class="embla" id="embla"><div class="embla__container">
       {trending.map((h) => (
-        <div class="slide" role="group" aria-roledescription="slide"><a href={url(`holidays/${h.slug}/`)}><div class="card">
+        <div class="slide" data-off={offFrom(h)} role="group" aria-roledescription="slide"><a href={url(`holidays/${h.slug}/`)}><div class="card">
           <div class="pl"><img src={url(`img/${h.img}.jpg`)} alt={h.alt} draggable="false" loading="lazy"></div>
           <span class="go2" aria-hidden="true"><Icon name="arrow" /></span>
           <div class="cap"><div class="c">{h.country}</div><h3>{h.name}</h3><div class="f"><span>{h.meta}</span><span>from <b class="num">{aed(h.price)}</b></span></div></div>
@@ -45,7 +45,7 @@ const cruise = holidays.find((h) => h.uae);
         <div class="art flight earth" id="earth" role="img" aria-label="The Earth, slowly turning" data-tex={url('globe/earth-2k.jpg')} style={`--tex:url(${url('globe/earth-2k.jpg')})`}></div>
       </div>
       <div class="way">
-        <div><span class="idx">03 / 03</span><h2>UAE experiences</h2><p>Visiting the UAE? Ring in the New Year on a dinner cruise in Dubai Marina: 31 Dec, 10 PM to 1 AM, festive buffet and live shows. From <b class="num" style="color:var(--fg);font-weight:500">{aed(cruise.price)}</b> per person.</p><a class="btn btn-line" href={url(`holidays/${cruise.slug}/`)}>See the cruise <Icon name="arrow" /></a></div>
+        <div><span class="idx">03 / 03</span><h2>UAE experiences</h2>{offline(cruise) ? <><p>Visiting the UAE? Tell us what you'd like to do and we'll plan it with you.</p><a class="btn btn-line" href={url('enquire/')}>Ask us <Icon name="arrow" /></a></> : <><p>Visiting the UAE? Ring in the New Year on a dinner cruise in Dubai Marina: 31 Dec, 10 PM to 1 AM, festive buffet and live shows. From <b class="num" style="color:var(--fg);font-weight:500">{aed(cruise.price)}</b> per person.</p><a class="btn btn-line" href={url(`holidays/${cruise.slug}/`)}>See the cruise <Icon name="arrow" /></a></>}</div>
         <div class="art"><img src={url('img/pDM.jpg')} alt="Dubai Marina at night, with boats along the water" loading="lazy"></div>
       </div>
     </div>

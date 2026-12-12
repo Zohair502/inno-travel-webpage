@@ -4,6 +4,9 @@ on:
   push:
     branches: [main, claude/astro-site]
   workflow_dispatch:
+  # Daily rebuild so dated offers leave the sitemap and pages. GitHub runs schedules only from the default branch (main),
+  # so this starts once the site is merged into main. Until then listings drop dated offers in the browser (data-off).
+  schedule: [{ cron: '5 20 * * *' }] # 00:05 UAE time
 permissions:
   contents: write
 concurrency: { group: pages, cancel-in-progress: true }
@@ -15,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci && npm run check && npm run build
-        env: { BASE_PATH: /inno-travel-webpage }
+        env: { BASE_PATH: /inno-travel-webpage, SITE_URL: 'https://zohair502.github.io' }
       - name: Publish dist to gh-pages
         run: |
           cd dist && touch .nojekyll && git init -q -b gh-pages && git add -A
