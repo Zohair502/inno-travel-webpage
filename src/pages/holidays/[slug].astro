@@ -65,7 +65,7 @@ const sections = [['inc', "What's included"], h.days.length && ['days', 'Day by 
 
 <script>
 import { ScrollTrigger, reduce } from '../../scripts/common.js';
-import { visa } from '../../scripts/visa.js';
+import { visa, RESIDENCE } from '../../scripts/visa.js';
 
 const tl = document.getElementById('tl');
 if (tl && !reduce) {
@@ -79,7 +79,7 @@ const pp = document.getElementById('v-pp'), res = document.getElementById('visaR
 function show() {
   try { localStorage.setItem('pp', pp.value); } catch {}
   const v = visa(pp.value, pp.dataset.cc);
-  res.textContent = v ? `${v.text} for ${pp.dataset.place}.` : `Choose your passport to see the visa rules for ${pp.dataset.place}.`;
+  res.textContent = v ? `${v.text} for ${pp.dataset.place}.${v.s === 'n' ? '' : ' ' + RESIDENCE}` : `Choose your passport to see the visa rules for ${pp.dataset.place}.`;
 }
 pp.addEventListener('change', show);
 try { pp.value = localStorage.getItem('pp') || ''; } catch {}

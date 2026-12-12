@@ -4,6 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WA } from '../lib/site.js';
 
 gsap.registerPlugin(ScrollTrigger);
+// Listings carry data-off (first offline date, UAE time) so a dated offer disappears on time even before the next rebuild.
+const todayUAE = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dubai' });
+document.querySelectorAll('[data-off]').forEach((e) => { if (e.dataset.off && todayUAE >= e.dataset.off) e.remove(); });
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reduce) document.documentElement.classList.add('no-pin');
 

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import holidays from '../../data/holidays.json';
 import { PASSPORTS } from '../../scripts/visa.js';
-import { offline, url, aed } from '../../lib/site.js';
+import { offline, offFrom, url, aed } from '../../lib/site.js';
 const list = holidays.filter((h) => !h.uae && !offline(h));
 const dests = [...new Set(list.map((h) => h.dest))];
 const types = [...new Set(list.map((h) => h.type).filter(Boolean))].sort();
@@ -21,12 +21,12 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
       <div class="field"><label for="f-n">Nights</label><select id="f-n"><option value="">Any length</option><option value="3-4">3 to 4 nights</option><option value="5-6">5 to 6 nights</option><option value="7-9">7 to 9 nights</option><option value="10-99">10 nights or more</option></select></div>
       <div class="field"><label for="f-m">Travel month</label><select id="f-m"><option value="">Any month</option>{MONTHS.map((m, i) => <option value={i + 1}>{m}</option>)}</select></div>
       <div class="field"><label for="f-t">Trip type</label><select id="f-t"><option value="">Any type</option>{types.map((t) => <option>{t}</option>)}</select></div>
-      <div class="field"><label for="f-pp">Your passport</label><select id="f-pp"><option value="">Choose passport</option>{PASSPORTS.map(([c, n]) => <option value={c}>{n}</option>)}</select></div>
+      <div class="field"><label for="f-pp">Your passport</label><select id="f-pp"><option value="">Choose passport</option>{PASSPORTS.map(([c, n]) => <option value={c}>{n}</option>)}</select><p class="muted pp-note">Your residence visa (for example a UAE one) can change the rules. We check for you.</p></div>
     </div>
     <div class="resline"><span id="resCount" aria-live="polite">{list.length} holidays</span><button type="button" id="resClear" hidden>Clear filters</button></div>
     <ul class="lib" id="lib">
       {list.map((h) => (
-        <li class="pkg" data-d={h.dest} data-cc={h.cc} data-p={h.price} data-n={h.nights} data-m={h.months.join(',')} data-t={h.type}><a href={url(`holidays/${h.slug}/`)}>
+        <li class="pkg" data-off={offFrom(h)} data-d={h.dest} data-cc={h.cc} data-p={h.price} data-n={h.nights} data-m={h.months.join(',')} data-t={h.type}><a href={url(`holidays/${h.slug}/`)}>
           <div class="pimg"><img src={url(`img/${h.img}.jpg`)} alt={h.alt} loading="lazy"></div>
           <div><div class="pc">{h.country}</div><h3>{h.name}</h3><div class="pm">{h.meta}</div><p class="visa" hidden></p><div class="pp"><span>per person from</span><b class="num">{aed(h.price)}</b></div></div>
         </a></li>
@@ -45,6 +45,7 @@ gsap.registerPlugin(Flip);
 const $ = (id) => document.getElementById(id);
 const cards = [...document.querySelectorAll('#lib .pkg')], chips = $('chips'), sel = ['f-b', 'f-n', 'f-m', 'f-t'].map($);
 const [fb, fn, fm, ft] = sel;
+$('resCount').textContent = cards.length === 1 ? '1 holiday' : cards.length + ' holidays';
 let dest = '';
 const rng = (v) => v.split('-').map(Number);
 

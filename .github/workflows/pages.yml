@@ -4,7 +4,9 @@ on:
   push:
     branches: [main, claude/astro-site]
   workflow_dispatch:
-  schedule: [{ cron: '0 0 * * *' }] # daily rebuild so ended packages drop out (runs from the default branch)
+  # Daily rebuild so dated offers leave the sitemap and pages. GitHub runs schedules only from the default branch (main),
+  # so this starts once the site is merged into main. Until then listings drop dated offers in the browser (data-off).
+  schedule: [{ cron: '5 20 * * *' }] # 00:05 UAE time
 permissions:
   contents: write
 concurrency: { group: pages, cancel-in-progress: true }

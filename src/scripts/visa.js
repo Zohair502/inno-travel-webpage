@@ -9,4 +9,6 @@ export const visa = (pp, cc) => {
   const r = ROWS.find((r) => r.passport === pp && r.destination === cc && !(r.until && today > r.until));
   return r ? { s: r.status, text: r.wording } : { s: 'h', text: CHECK };
 };
+/** Residence visas (e.g. a UAE residence permit) can change entry rules, and the picker only asks for the passport. */
+export const RESIDENCE = 'Living in the UAE or another country? Your residence visa may change this. Ask us to check.';
 export const PASSPORTS = [['AE', 'United Arab Emirates'], ['PK', 'Pakistan'], ['IN', 'India'], ['GB', 'United Kingdom'], ['FI', 'Finland'], ['PH', 'Philippines'], ['XX', 'Another nationality']];

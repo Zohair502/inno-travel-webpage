@@ -186,6 +186,7 @@ form.enq{display:flex;flex-direction:column;gap:26px;padding-block:36px 112px}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field label{font-size:15px;font-weight:500}
+.pp-note{font-size:13px;margin:2px 0 0;max-width:34ch}
 .field input,.field select{font:400 17px var(--font);color:var(--fg);background:var(--input);border:0;border-radius:14px;padding:14px 16px;min-height:54px;width:100%;transition:box-shadow .2s}
 .field input:focus,.field select:focus{outline:none;box-shadow:0 0 0 2px var(--primary)}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}

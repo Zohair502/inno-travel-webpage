@@ -255,26 +255,26 @@
  {
   "passport": "FI",
   "destination": "MY",
-  "status": "n",
-  "wording": "No visa needed",
+  "status": "h",
+  "wording": "We check your visa and help you apply",
   "source": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
   "checked": "2026-12-12",
   "purpose": "Tourism, short stay",
   "stay": "Not stated on the source page",
   "passportValidity": "Not stated on the source page",
-  "exceptions": "Not on the visa-required list (inferred from the list, not stated by name)."
+  "exceptions": "Not on the visa-required list, but no explicit official rule seen for this passport. Kept as \"we check\" until confirmed."
  },
  {
   "passport": "AE",
   "destination": "MY",
-  "status": "n",
-  "wording": "No visa needed",
+  "status": "h",
+  "wording": "We check your visa and help you apply",
   "source": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
   "checked": "2026-12-12",
   "purpose": "Tourism, short stay",
   "stay": "Not stated on the source page",
   "passportValidity": "Not stated on the source page",
-  "exceptions": "Not on the visa-required list (inferred from the list, not stated by name)."
+  "exceptions": "Not on the visa-required list, but no explicit official rule seen for this passport. Kept as \"we check\" until confirmed."
  },
  {
   "passport": "PH",

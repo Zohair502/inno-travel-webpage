@@ -14,7 +14,7 @@ for (const h of H) {
   // the repo is public: supplier prices, currencies and names must never be in it
   assert.ok(!/eur|usd|supplier|b2b|net/i.test(Object.keys(h).join(' ')), `${h.slug}: supplier field in data`);
 }
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dubai' }); // same UAE date as the site
 for (const h of H) if (h.review && h.review <= today) console.warn(`review due: ${h.slug} (review date ${h.review}). Update its dates or remove it.`);
 // visa matrix: every row names its official source, check date and the exact customer wording
 const V = JSON.parse(readFileSync('src/data/visa.json', 'utf8'));

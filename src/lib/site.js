@@ -23,6 +23,8 @@ export const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'A
 export const ended = (h) => !!h.until && h.until < today();
 /** An open-dated package whose review date has arrived is pulled from listings until someone updates it. */
 export const stale = (h) => !!h.review && h.review <= today();
+/** First UAE date on which the package is offline (day after "until", or "review"); '' if open. Lets the browser drop it between rebuilds. */
+export const offFrom = (h) => [h.until && new Date(Date.parse(h.until + 'T00:00Z') + 864e5).toISOString().slice(0, 10), h.review].filter(Boolean).sort()[0] || '';
 /** Ended or stale: not shown as a current offer. */
 export const offline = (h) => ended(h) || stale(h);
 export const longDate = (d) => new Date(d + 'T00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -30,6 +32,6 @@ export const longDate = (d) => new Date(d + 'T00:00Z').toLocaleDateString('en-GB
 export const AGENCY = {
   '@type': 'TravelAgency', '@id': `${DOMAIN}/#agency`, name: 'InnoTravel', legalName: LEGAL,
   url: `${DOMAIN}/`, logo: `${DOMAIN}/img/logo.svg`, image: `${DOMAIN}/og.jpg`,
-  email: EMAIL, telephone: '+' + WA, sameAs: SOCIAL.map(([, u]) => u),
+  email: EMAIL, telephone: '+' + WA, sameAs: SOCIAL.filter(([, u]) => !u.includes('/share/')).map(([, u]) => u), // a share link is not a profile URL
   address: { '@type': 'PostalAddress', streetAddress: 'Office B-27, Al Muteena, Deira', addressLocality: 'Dubai', addressCountry: 'AE' },
 };
