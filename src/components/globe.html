@@ -39,7 +39,7 @@ header .wa{margin-left:auto;font-size:15px;text-decoration:none;color:var(--prim
 
 /* explorer layout: content left, sticky globe right */
 .explorer{max-width:calc(var(--page) + 480px);margin:0 auto;display:grid;grid-template-columns:minmax(400px,calc(520px + max(0px,(min(100vw, var(--page) + 480px) - var(--page))/2))) 1fr;position:relative}
-.content{padding:56px 40px 96px calc(48px + max(0px,(min(100vw, var(--page) + 480px) - var(--page))/2));position:relative;z-index:2;background:linear-gradient(90deg,var(--bg) 82%,transparent)}
+.content{padding:56px 40px 96px calc(48px + max(0px,(min(100vw, var(--page) + 480px) - var(--page))/2));position:relative;z-index:2;background:linear-gradient(90deg,var(--bg) 78%,rgb(255 255 255/.93) 82%,rgb(255 255 255/.75) 87%,rgb(255 255 255/.45) 92%,rgb(255 255 255/.15) 97%,rgb(255 255 255/0))}
 .stage{position:sticky;top:0;height:100vh;height:100dvh;min-height:560px;overflow:hidden}
 .stage .halo{position:absolute;inset:0;background:radial-gradient(circle at 55% 50%,#E0F2FE 0%,rgba(224,242,254,.35) 32%,rgba(255,255,255,0) 60%);pointer-events:none}
 #globe,#flat{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
@@ -73,6 +73,7 @@ h2.route .arr{color:var(--primary)}
 .pick{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;width:100%;padding:22px 0;cursor:pointer}
 .pick:focus-visible{outline:3px solid var(--primary);outline-offset:4px;border-radius:8px}
 .mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--input);font-size:14px;font-weight:600;letter-spacing:.02em;grid-row:span 2;transition:background .3s,color .3s}
+.mono.sm{font-size:11px;letter-spacing:0}
 .opt[data-sel="true"] .mono{background:var(--primary);color:#fff}
 .air{font-weight:500;font-size:18px}
 .times{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}

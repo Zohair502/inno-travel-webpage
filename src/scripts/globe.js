@@ -68,7 +68,7 @@ function renderList(){
     const legs=x.legs.map((l,j)=>(j?`<li class="lay"><span>Change planes in ${AP[l.a].n}</span><span class="d">time varies</span></li>`:'')+
       `<li><span class="r">${AP[l.a].n} → ${AP[l.b].n}</span><span class="d">${hm(l.dur)}</span><span class="t">${l.a} – ${l.b} · about ${hm(l.dur)}</span></li>`).join('');
     return `<li class="opt" data-sel="${i===S.sel}"><button class="pick" type="button" data-i="${i}" aria-expanded="${i===S.sel}">
-      <span class="mono">${x.code}</span><span class="air">${x.air}</span><span class="dur">${hm(x.total)}</span>
+      <span class="mono${x.code.length>3?' sm':''}">${x.code}</span><span class="air">${x.air}</span><span class="dur">${hm(x.total)}</span>
       <span class="times">${x.path.join(' – ')} · approximate</span>
       <span class="stops ${stops?'':'direct'}">${stops?`1 stop · ${x.path[1]}`:'Nonstop'}</span>
       <span class="mini" aria-hidden="true">${segs.join('')}</span></button>

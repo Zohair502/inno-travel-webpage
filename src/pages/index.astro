@@ -42,14 +42,7 @@ const cruise = holidays.find((h) => h.uae);
       </div>
       <div class="way">
         <div><span class="idx">02 / 03</span><h2>Flights</h2><p>Tell us the route and your dates. We quote it in writing.</p><a class="btn btn-line" href={url('flights/')}>Ask for a flight <Icon name="arrow" /></a></div>
-        <div class="art flight"><svg viewBox="0 0 520 520" width="100%" role="img" aria-label="A flight path arcing across the globe" style="display:block;color:var(--fg)">
-          <circle cx="260" cy="260" r="236" fill="none" stroke="var(--line)" stroke-width="1.5"/>
-          <ellipse cx="260" cy="260" rx="236" ry="92" fill="none" stroke="var(--line)" stroke-width="1.2"/>
-          <ellipse cx="260" cy="260" rx="110" ry="236" fill="none" stroke="var(--line)" stroke-width="1.2"/>
-          <path id="flightPath" d="M140 360 C 170 170, 360 110, 410 170" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1200" stroke-dashoffset="0"/>
-          <circle cx="140" cy="360" r="9" fill="var(--primary)"/><circle cx="410" cy="170" r="9" fill="var(--bg-2)" stroke="var(--primary)" stroke-width="3"/>
-          <text x="140" y="398" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="20" fill="currentColor">Your city</text>
-          <text x="410" y="146" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="20" fill="var(--muted)">Anywhere</text></svg></div>
+        <div class="art flight earth" id="earth" role="img" aria-label="The Earth, slowly turning" data-tex={url('globe/earth-2k.jpg')} style={`--tex:url(${url('globe/earth-2k.jpg')})`}></div>
       </div>
       <div class="way">
         <div><span class="idx">03 / 03</span><h2>UAE experiences</h2><p>Visiting the UAE? Ring in the New Year on a dinner cruise in Dubai Marina: 31 Dec, 10 PM to 1 AM, festive buffet and live shows. From <b class="num" style="color:var(--fg);font-weight:500">{aed(cruise.price)}</b> per person.</p><a class="btn btn-line" href={url(`holidays/${cruise.slug}/`)}>See the cruise <Icon name="arrow" /></a></div>
@@ -80,6 +73,9 @@ const cruise = holidays.find((h) => h.uae);
 import EmblaCarousel from 'embla-carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import { gsap, ScrollTrigger, reduce } from '../scripts/common.js';
+import { spinEarth } from '../scripts/spin-earth.js';
+const earthBox = document.getElementById('earth');
+spinEarth(earthBox, earthBox.dataset.tex);
 
 if (!reduce) {
   const track = document.getElementById('waysTrack');
@@ -97,7 +93,6 @@ if (!reduce) {
     return () => ways.removeEventListener('focusin', onFocus);
   } });
   gsap.to('#stepsBar', { width: '100%', ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 75%', end: 'bottom 60%', scrub: true } });
-  gsap.from('#flightPath', { strokeDashoffset: 1200, ease: 'none', scrollTrigger: { trigger: '#flightPath', start: 'top 90%', end: 'bottom 40%', scrub: true } });
 }
 
 /* trending carousel: Embla + autoplay, with a swipe-linked parallax and scale */
