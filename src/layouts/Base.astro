@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { url, canon, WA, PHONE, EMAIL } from '../lib/site.js';
+import { url, canon, WA, PHONE, EMAIL, SOCIAL } from '../lib/site.js';
 const { title, description = 'Holiday packages, flights and UAE experiences, for travellers wherever they live.', nav = '', noindex = false, jsonld = null } = Astro.props;
 const links = [['holidays/', 'Holidays', 'holidays'], ['flights/', 'Flights', 'flights'], ['holidays/new-years-eve-dinner-cruise/', 'UAE experiences', 'uae'], ['business/', 'Business', 'business'], ['about/', 'About', 'about']];
 const wa = `https://wa.me/${WA}`;
@@ -64,9 +64,9 @@ const canonical = canon(Astro.url.pathname.slice(import.meta.env.BASE_URL.length
 
 <footer class="site">
   <div class="wrap">
-    <div style="display:flex;flex-direction:column;gap:16px"><a class="logo" href={url()} aria-label="InnoTravel home"><img class="ll" src={url('img/logo.svg')} alt="InnoTravel" style="height:52px"></a><p class="muted" style="font-size:15px;max-width:32ch">Holiday packages, flights and UAE experiences, for travellers wherever they live.</p><p class="num" style="font-size:15px"><a href={wa} target="_blank" rel="noopener">WhatsApp {PHONE}</a><br><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><a class="logo" href={url()} aria-label="InnoTravel home"><img class="ll" src={url('img/logo.svg')} alt="InnoTravel" style="height:52px"></a><p class="muted" style="font-size:15px;max-width:32ch">Holiday packages, flights and UAE experiences, for travellers wherever they live.</p><p class="num" style="font-size:15px"><a href={wa} target="_blank" rel="noopener">WhatsApp {PHONE}</a><br><a href={`tel:+${WA}`}>Call {PHONE}</a><br><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></div>
     <div><div class="h">Travel</div><ul><li><a href={url('holidays/')}>Holiday packages</a></li><li><a href={url('flights/')}>Flights</a></li><li><a href={url('holidays/new-years-eve-dinner-cruise/')}>UAE experiences</a></li></ul></div>
-    <div><div class="h">Company</div><ul><li><a href={url('business/')}>For business</a></li><li><a href={url('about/')}>About and contact</a></li><li><a href={url('privacy/')}>Privacy</a></li></ul></div>
+    <div><div class="h">Company</div><ul><li><a href={url('business/')}>For business</a></li><li><a href={url('about/')}>About and contact</a></li><li><a href={url('privacy/')}>Privacy</a></li>{SOCIAL.map(([n, u]) => <li><a href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul></div>
   </div>
 </footer>
 <script>import '../scripts/common.js';</script>
