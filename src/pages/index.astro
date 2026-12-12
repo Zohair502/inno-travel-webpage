@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import holidays from '../data/holidays.json';
-import { url, aed, ended, AGENCY } from '../lib/site.js';
-const trending = holidays.filter((h) => h.trending && !ended(h));
+import { url, aed, offline, AGENCY } from '../lib/site.js';
+const trending = holidays.filter((h) => h.trending && !offline(h));
 const cruise = holidays.find((h) => h.uae);
 ---
 <Base jsonld={{ '@context': 'https://schema.org', ...AGENCY }}>
@@ -45,7 +45,7 @@ const cruise = holidays.find((h) => h.uae);
         <div class="art flight earth" id="earth" role="img" aria-label="The Earth, slowly turning" data-tex={url('globe/earth-2k.jpg')} style={`--tex:url(${url('globe/earth-2k.jpg')})`}></div>
       </div>
       <div class="way">
-        <div><span class="idx">03 / 03</span><h2>UAE experiences</h2>{ended(cruise) ? <><p>Visiting the UAE? Tell us what you'd like to do and we'll plan it with you.</p><a class="btn btn-line" href={url('enquire/')}>Ask us <Icon name="arrow" /></a></> : <><p>Visiting the UAE? Ring in the New Year on a dinner cruise in Dubai Marina: 31 Dec, 10 PM to 1 AM, festive buffet and live shows. From <b class="num" style="color:var(--fg);font-weight:500">{aed(cruise.price)}</b> per person.</p><a class="btn btn-line" href={url(`holidays/${cruise.slug}/`)}>See the cruise <Icon name="arrow" /></a></>}</div>
+        <div><span class="idx">03 / 03</span><h2>UAE experiences</h2>{offline(cruise) ? <><p>Visiting the UAE? Tell us what you'd like to do and we'll plan it with you.</p><a class="btn btn-line" href={url('enquire/')}>Ask us <Icon name="arrow" /></a></> : <><p>Visiting the UAE? Ring in the New Year on a dinner cruise in Dubai Marina: 31 Dec, 10 PM to 1 AM, festive buffet and live shows. From <b class="num" style="color:var(--fg);font-weight:500">{aed(cruise.price)}</b> per person.</p><a class="btn btn-line" href={url(`holidays/${cruise.slug}/`)}>See the cruise <Icon name="arrow" /></a></>}</div>
         <div class="art"><img src={url('img/pDM.jpg')} alt="Dubai Marina at night, with boats along the water" loading="lazy"></div>
       </div>
     </div>
