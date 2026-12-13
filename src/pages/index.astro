@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import FlightDeals from '../components/FlightDeals.astro';
 import holidays from '../data/holidays.json';
 import { url, aed, offline, offFrom, AGENCY } from '../lib/site.js';
-const trending = holidays.filter((h) => h.trending && !offline(h));
+const featured = holidays.filter((h) => h.featured && !offline(h));
 const cruise = holidays.find((h) => h.uae);
 ---
 <Base jsonld={{ '@context': 'https://schema.org', ...AGENCY }}>
@@ -12,17 +13,21 @@ const cruise = holidays.find((h) => h.uae);
     <div class="hero-row">
       <div class="copy">
         <p>Georgia, Azerbaijan, Spain, Portugal, Malaysia and more. Tell us where you'd like to go and we reply with a clear, written quote.</p>
-        <div class="acts"><a class="btn btn-primary" href={url('holidays/')}>Browse holidays <Icon name="arrow" /></a><a class="ulink" href={url('enquire/')}>Plan a trip with us</a></div>
+        <div class="acts"><a class="btn btn-primary" href={url('holidays/')}>Browse holidays <Icon name="arrow" /></a><a class="ulink" href={url('flights/')}>Ask for a flight</a></div>
       </div>
       <div class="hero-photo"><img src={url('img/q.jpg')} data-par="1" alt="Doha's skyline across the water at dusk" fetchpriority="high"></div>
     </div>
   </div>
+  <div class="wrap">
+    <div class="biz-strip"><div><h2>Flights from any city</h2><p>Send us your route and dates. We reply with the flights and the best fare we can book.</p></div><a class="btn btn-primary" href={url('flights/')}>Ask for a flight <Icon name="arrow" /></a></div>
+    <FlightDeals />
+  </div>
 
-  <section class="sec trend" aria-roledescription="carousel" aria-label="Trending holidays">
-    <div class="wrap"><div class="sec-head reveal"><div><p class="kicker">Holiday packages</p><h2 style="margin-top:10px">Trending holidays</h2></div>
+  <section class="sec trend" aria-roledescription="carousel" aria-label="Featured holidays">
+    <div class="wrap"><div class="sec-head reveal"><div><p class="kicker">Holiday packages</p><h2 style="margin-top:10px">Featured holidays</h2></div>
       <div class="car-ctl"><button type="button" id="carPause" aria-pressed="false" aria-label="Pause slideshow"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button><button type="button" class="nav2" id="carPrev" aria-label="Previous holidays"><Icon name="back" /></button><button type="button" class="nav2" id="carNext" aria-label="Next holidays"><Icon name="arrow" /></button></div></div></div>
     <div class="embla" id="embla"><div class="embla__container">
-      {trending.map((h) => (
+      {featured.map((h) => (
         <div class="slide" data-off={offFrom(h)} role="group" aria-roledescription="slide"><a href={url(`holidays/${h.slug}/`)}><div class="card">
           <div class="pl"><img src={url(`img/${h.img}.jpg`)} alt={h.alt} draggable="false" loading="lazy"></div>
           <span class="go2" aria-hidden="true"><Icon name="arrow" /></span>
@@ -95,7 +100,7 @@ if (!reduce) {
   gsap.to('#stepsBar', { width: '100%', ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 75%', end: 'bottom 60%', scrub: true } });
 }
 
-/* trending carousel: Embla + autoplay, with a swipe-linked parallax and scale */
+/* featured carousel: Embla + autoplay, with a swipe-linked parallax and scale */
 const node = document.getElementById('embla'), slides = [...node.querySelectorAll('.slide')];
 const auto = reduce ? null : Autoplay({ delay: 4200, stopOnInteraction: false, stopOnMouseEnter: matchMedia('(hover: hover)').matches, stopOnFocusIn: true });
 const embla = EmblaCarousel(node, { align: 'start', containScroll: 'trimSnaps', duration: reduce ? 20 : 34 }, auto ? [auto] : []);

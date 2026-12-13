@@ -1,0 +1,24 @@
+---
+// Confirmed flight deals from src/data/flight-deals.json. Renders nothing until a deal is published.
+import Icon from './Icon.astro';
+import deals from '../data/flight-deals.json';
+import { offline, offFrom, longDate, WA } from '../lib/site.js';
+const live = deals.filter((d) => !offline(d));
+const money = (d) => `${d.currency} ${d.fare.toLocaleString('en-US')}`;
+const ask = (d) => `https://wa.me/${WA}?text=` + encodeURIComponent(`Hello InnoTravel, I'm interested in the flight deal ${d.fromCity} to ${d.toCity} (${d.out}${d.back ? ` to ${d.back}` : ''}) at ${money(d)}.`);
+---
+{live.length > 0 && (
+  <section class="deals" aria-labelledby="dealsH">
+    <h2 id="dealsH">Flight deals</h2>
+    <ul class="deal-list">
+      {live.map((d) => (
+        <li class="deal" data-off={offFrom(d)}>
+          <div class="deal-route"><b>{d.fromCity} ({d.from}) → {d.toCity} ({d.to})</b><span class="muted">{longDate(d.out)}{d.back ? ` to ${longDate(d.back)}` : ', one way'}</span></div>
+          <div class="deal-fare"><b class="num">{money(d)}</b><span class="muted">{d.basis}</span></div>
+          <p class="muted deal-terms">Book by {longDate(d.until)}. {d.conditions}</p>
+          <a class="btn btn-line btn-sm" href={ask(d)} target="_blank" rel="noopener">Ask about this deal <Icon name="arrow" /></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

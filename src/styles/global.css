@@ -200,7 +200,7 @@ ol.next li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;paddi
 ol.next li::before{content:counter(n,decimal-leading-zero);color:var(--primary);font-weight:500}
 
 
-/* ---------- trending carousel (Embla, the engine behind shadcn's Carousel) ---------- */
+/* ---------- featured carousel (Embla, the engine behind shadcn's Carousel) ---------- */
 .trend .sec-head{margin-bottom:40px}
 .car-ctl{display:flex;gap:10px}
 .car-ctl button{width:48px;height:48px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:box-shadow .2s,background-color .2s,color .2s}
@@ -369,3 +369,10 @@ button.ulink{border:0;padding:0 0 3px;font:inherit;font-weight:500;cursor:pointe
   .lead{font-size:17px}.strip-wrap{padding-bottom:56px}.pk-intro{font-size:20px;margin-bottom:48px}.end-cta{margin-bottom:64px}.end-pad{padding-bottom:64px}
 }
 @media (max-width:920px){header.site.pill{background:var(--bg)}}/* phones: nothing shows through around the pill */
+/* flight deals (shown only when the owner publishes one) */
+.deals{margin-block:48px}.deals h2{font-size:clamp(26px,3vw,36px);margin:0 0 20px}
+.deal-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.deal{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.deal-route,.deal-fare{display:flex;flex-direction:column;gap:4px}.deal-fare{text-align:right}.deal-fare b{font-size:22px;font-weight:500}
+.deal-terms{grid-column:1/-1;margin:0;font-size:15px;max-width:70ch}.deal .btn{grid-column:1/-1;justify-self:start}
+@media (max-width:600px){.deal{grid-template-columns:1fr}.deal-fare{text-align:left}}

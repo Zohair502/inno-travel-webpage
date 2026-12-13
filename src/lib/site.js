@@ -8,7 +8,8 @@ export const ADDRESS = 'Office B-27, Al Muteena, Deira, Dubai';
 export const LEGAL = 'I N N O TRAVELS L.L.C';
 // Staffed hours are not confirmed yet, so only the true claim is made: WhatsApp takes messages at any time.
 export const HOURS = 'Send us a WhatsApp message at any time. We reply with a written quote.';
-export const SOCIAL = [['Instagram', 'https://www.instagram.com/inno.travels/'], ['Facebook', 'https://www.facebook.com/share/1HCyg6kt8H/']];
+// Facebook left out until the page's own profile URL is provided (only a share link so far).
+export const SOCIAL = [['Instagram', 'https://www.instagram.com/inno.travels/']];
 export const LICENCE = '1509369, Dubai Department of Economy and Tourism';
 
 const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
@@ -25,13 +26,21 @@ export const ended = (h) => !!h.until && h.until < today();
 export const stale = (h) => !!h.review && h.review <= today();
 /** First UAE date on which the package is offline (day after "until", or "review"); '' if open. Lets the browser drop it between rebuilds. */
 export const offFrom = (h) => [h.until && new Date(Date.parse(h.until + 'T00:00Z') + 864e5).toISOString().slice(0, 10), h.review].filter(Boolean).sort()[0] || '';
-/** Ended or stale: not shown as a current offer. */
-export const offline = (h) => ended(h) || stale(h);
+/** Offer status set by the owner: draft, scheduled (goes live on "from"), published, paused, soldout, expired. */
+const isOn = (h) => h.status === 'published' || (h.status === 'scheduled' && !!h.from && h.from <= today());
+/** Not shown as a current offer: not on, ended or under review. Works for packages and flight deals. */
+export const offline = (h) => !isOn(h) || ended(h) || stale(h);
+/** Drafts and not-yet-live scheduled offers get no page at all; the others keep one that states their status. */
+export const hasPage = (h) => h.status !== 'draft' && (h.status !== 'scheduled' || isOn(h));
+/** Customer-facing status for an offer that is not current. */
+export const statusLine = (h) =>
+  ended(h) ? `This offer ended on ${longDate(h.until)}.` : h.status === 'expired' ? 'This offer has ended.' : h.status === 'soldout' ? 'This offer is sold out.'
+  : h.status === 'paused' ? 'This offer is paused for now.' : 'We are updating the dates for this offer.';
 export const longDate = (d) => new Date(d + 'T00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 /** schema.org data for the agency: confirmed facts only (no hours, ratings or reviews). */
 export const AGENCY = {
   '@type': 'TravelAgency', '@id': `${DOMAIN}/#agency`, name: 'InnoTravel', legalName: LEGAL,
   url: `${DOMAIN}/`, logo: `${DOMAIN}/img/logo.svg`, image: `${DOMAIN}/og.jpg`,
-  email: EMAIL, telephone: '+' + WA, sameAs: SOCIAL.filter(([, u]) => !u.includes('/share/')).map(([, u]) => u), // a share link is not a profile URL
+  email: EMAIL, telephone: '+' + WA, sameAs: SOCIAL.map(([, u]) => u),
   address: { '@type': 'PostalAddress', streetAddress: 'Office B-27, Al Muteena, Deira', addressLocality: 'Dubai', addressCountry: 'AE' },
 };

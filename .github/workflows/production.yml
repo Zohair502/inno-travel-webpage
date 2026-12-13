@@ -1,0 +1,28 @@
+name: Production build (inno.travel)
+# Builds main for https://inno.travel: root path, canonical URLs on the real domain, indexable.
+# It does NOT deploy yet: the host for inno.travel is not chosen. GitHub Pages serves one site per repository and
+# already serves the preview, so production needs another host. Add its deploy step here once chosen.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule: [{ cron: '5 20 * * *' }] # 00:05 UAE time: rebuild so dated offers drop out
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run check && npm run build
+      - name: Check production is indexable and canonical on inno.travel
+        run: |
+          ! grep -q 'name="robots" content="noindex"' dist/index.html
+          grep -q '<link rel="canonical" href="https://inno.travel/">' dist/index.html
+          grep -q 'Sitemap: https://inno.travel/sitemap.xml' dist/robots.txt
+          ! grep -rq 'inno-travel-webpage' dist --include=*.html
+      - uses: actions/upload-artifact@v4
+        with: { name: inno-travel-production, path: dist }

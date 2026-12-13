@@ -1,6 +1,7 @@
 [
  {
   "slug": "tbilisi-kazbegi-and-batumi",
+  "status": "published",
   "name": "Tbilisi, Kazbegi and Batumi",
   "country": "Georgia",
   "dest": "Georgia",
@@ -12,7 +13,7 @@
   "img": "pGE",
   "alt": "Tbilisi's old town and hills at sunset",
   "meta": "6 nights · Dates on request",
-  "trending": true,
+  "featured": true,
   "inc": [
    "5-star hotels with daily breakfast: 2 nights Tbilisi, 2 nights Batumi, 2 nights Tbilisi",
    "Airport transfers",
@@ -39,6 +40,7 @@
  },
  {
   "slug": "baku-and-shahdag-in-winter",
+  "status": "published",
   "name": "Baku and Shahdag in winter",
   "country": "Azerbaijan",
   "dest": "Azerbaijan",
@@ -53,7 +55,7 @@
   "img": "pAZ",
   "alt": "The Flame Towers in Baku",
   "meta": "3 nights · Until 25 Dec",
-  "trending": true,
+  "featured": true,
   "inc": [
    "4-star hotel with daily breakfast",
    "Shahdag cable car",
@@ -74,6 +76,7 @@
  },
  {
   "slug": "bishkek-for-new-year",
+  "status": "published",
   "name": "Bishkek for New Year",
   "country": "Kyrgyzstan",
   "dest": "Kyrgyzstan",
@@ -88,7 +91,7 @@
   "img": "pKG",
   "alt": "Snow-capped peak above the forest in Ala Archa",
   "meta": "4 nights · 29 Dec to 2 Jan",
-  "trending": true,
+  "featured": true,
   "inc": [
    "4-star hotel with daily breakfast",
    "Airport transfers",
@@ -111,6 +114,7 @@
  },
  {
   "slug": "kuala-lumpur-for-new-year",
+  "status": "published",
   "name": "Kuala Lumpur for New Year",
   "country": "Malaysia",
   "dest": "Malaysia",
@@ -125,7 +129,7 @@
   "img": "pMY",
   "alt": "The Petronas Twin Towers lit up at night",
   "meta": "3 nights · New Year 2026 to 2027",
-  "trending": true,
+  "featured": true,
   "inc": [
    "4-star hotel with daily breakfast",
    "Airport transfers",
@@ -147,6 +151,7 @@
  },
  {
   "slug": "madrid-porto-and-lisbon-for-christmas",
+  "status": "published",
   "name": "Madrid, Porto and Lisbon for Christmas",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -161,7 +166,7 @@
   "img": "pES",
   "alt": "Porto's old town and the Dom Luís I bridge over the Douro",
   "meta": "8 nights · Madrid, Vigo, Porto, Lisbon",
-  "trending": true,
+  "featured": true,
   "inc": [
    "Hotels with daily breakfast",
    "2 nights each in Madrid, Vigo, Porto and Lisbon",
@@ -194,6 +199,7 @@
  },
  {
   "slug": "porto-douro-and-santiago-food-trail",
+  "status": "draft",
   "name": "Porto, Douro and Santiago food trail",
   "country": "Portugal and Spain",
   "dest": "Spain and Portugal",
@@ -205,7 +211,7 @@
   "img": "b_douro",
   "alt": "Terraced vineyards in the Douro Valley",
   "meta": "7 nights · Food and wine",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Porto",
    "Douro valley excursion",
@@ -222,6 +228,7 @@
  },
  {
   "slug": "andalucia-olive-oil-route",
+  "status": "draft",
   "name": "Andalucía olive oil route",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -233,7 +240,7 @@
   "img": "b_olive",
   "alt": "Rows of olive trees",
   "meta": "9 nights · Food and wine · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Sevilla",
    "Sevilla visit",
@@ -252,6 +259,7 @@
  },
  {
   "slug": "san-fermin-in-pamplona",
+  "status": "draft",
   "name": "San Fermín in Pamplona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -265,7 +273,7 @@
   "img": "b_pamplona",
   "alt": "Crowds in a Pamplona street during San Fermín",
   "meta": "6 nights · Festivals",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid & Toledo",
@@ -281,6 +289,7 @@
  },
  {
   "slug": "las-fallas-in-valencia",
+  "status": "draft",
   "name": "Las Fallas in Valencia",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -294,7 +303,7 @@
   "img": "b_fallas",
   "alt": "A giant Fallas sculpture in a Valencia street",
   "meta": "7 nights · Festivals",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona – 13th March",
    "Barcelona visit – 14th March",
@@ -311,6 +320,7 @@
  },
  {
   "slug": "la-tomatina-and-the-east-coast",
+  "status": "draft",
   "name": "La Tomatina and the east coast",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -324,7 +334,7 @@
   "img": "b_valenciaold",
   "alt": "A narrow old street in Valencia",
   "meta": "9 nights · Festivals",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -341,6 +351,7 @@
  },
  {
   "slug": "ignatian-way-bilbao-to-barcelona",
+  "status": "draft",
   "name": "Ignatian way: Bilbao to Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -352,7 +363,7 @@
   "img": "b_bilbao",
   "alt": "The Guggenheim Museum in Bilbao",
   "meta": "7 nights · Faith · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Bilbao",
    "Rioja Heritage",
@@ -369,6 +380,7 @@
  },
  {
   "slug": "marian-route-fatima-lourdes-and-montserrat",
+  "status": "draft",
   "name": "Marian route: Fátima, Lourdes and Montserrat",
   "country": "Portugal, Spain and France",
   "dest": "Spain and Portugal",
@@ -380,7 +392,7 @@
   "img": "b_montserrat",
   "alt": "Montserrat monastery below its rocky peaks",
   "meta": "11 nights · Faith · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Lisbon",
    "Discovering Lisbon",
@@ -401,6 +413,7 @@
  },
  {
   "slug": "camino-de-santiago-from-leon-350-km",
+  "status": "draft",
   "name": "Camino de Santiago from León (350 km)",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -412,7 +425,7 @@
   "img": "b_santiago",
   "alt": "Stone steps by the cathedral in Santiago de Compostela",
   "meta": "11 nights · Faith · groups of 10+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Travel from Madrid to León",
    "León to Ponferrada",
@@ -432,6 +445,7 @@
  },
  {
   "slug": "madrid-and-andalucia",
+  "status": "draft",
   "name": "Madrid and Andalucía",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -443,7 +457,7 @@
   "img": "b_cordoba",
   "alt": "Arches inside the Mezquita of Córdoba",
   "meta": "8 nights · Islamic heritage",
-  "trending": true,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Toledo excursion",
@@ -461,6 +475,7 @@
  },
  {
   "slug": "andalucia-madrid-and-morocco",
+  "status": "draft",
   "name": "Andalucía, Madrid and Morocco",
   "country": "Spain and Morocco",
   "dest": "Spain and Portugal",
@@ -472,7 +487,7 @@
   "img": "b_chefchaouen",
   "alt": "The blue town of Chefchaouen, Morocco",
   "meta": "10 nights · Islamic heritage",
-  "trending": true,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Toledo excursion",
@@ -492,6 +507,7 @@
  },
  {
   "slug": "stargazing-in-tenerife-and-la-palma",
+  "status": "draft",
   "name": "Stargazing in Tenerife and La Palma",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -503,7 +519,7 @@
   "img": "b_teide",
   "alt": "Stars over the volcanic peaks of Tenerife",
   "meta": "8 nights · Nature",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "From Madrid to Tenerife",
@@ -521,6 +537,7 @@
  },
  {
   "slug": "birdwatching-in-seville-ronda-and-tarifa",
+  "status": "draft",
   "name": "Birdwatching in Seville, Ronda and Tarifa",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -532,7 +549,7 @@
   "img": "b_ronda",
   "alt": "The Puente Nuevo bridge in Ronda",
   "meta": "5 nights · Nature",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Sevilla",
    "Doñana park",
@@ -547,6 +564,7 @@
  },
  {
   "slug": "whale-watching-in-tarifa-and-tenerife",
+  "status": "draft",
   "name": "Whale watching in Tarifa and Tenerife",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -558,7 +576,7 @@
   "img": "b_whale",
   "alt": "Humpback whales breaking the surface",
   "meta": "6 nights · Nature",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Tarifa",
    "Tarifa",
@@ -574,6 +592,7 @@
  },
  {
   "slug": "madrid-or-barcelona-marathon",
+  "status": "draft",
   "name": "Madrid or Barcelona marathon",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -588,13 +607,14 @@
   "img": "b_marathon",
   "alt": "Runners in a city marathon",
   "meta": "4 nights · Sport",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": ""
  },
  {
   "slug": "skiing-in-sierra-nevada-granada",
+  "status": "draft",
   "name": "Skiing in Sierra Nevada, Granada",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -612,7 +632,7 @@
   "img": "b_alhambra",
   "alt": "The Court of the Myrtles in the Alhambra, Granada",
   "meta": "5 nights · Sport",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Granada",
    "Alhambra & Granada visit",
@@ -626,6 +646,7 @@
  },
  {
   "slug": "barcelona-lourdes-and-bilbao",
+  "status": "draft",
   "name": "Barcelona, Lourdes and Bilbao",
   "country": "Spain and France",
   "dest": "Spain and Portugal",
@@ -637,7 +658,7 @@
   "img": "b_barcelona",
   "alt": "Casa Batlló in Barcelona",
   "meta": "6 nights · Families · groups of 6+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Barcelona visit",
@@ -653,6 +674,7 @@
  },
  {
   "slug": "barcelona-valencia-and-madrid",
+  "status": "draft",
   "name": "Barcelona, Valencia and Madrid",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -664,7 +686,7 @@
   "img": "b_valencia",
   "alt": "The City of Arts and Sciences in Valencia",
   "meta": "6 nights · Families · groups of 6+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Barcelona visit",
@@ -680,6 +702,7 @@
  },
  {
   "slug": "barcelona-to-madrid-via-andalucia",
+  "status": "draft",
   "name": "Barcelona to Madrid via Andalucía",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -691,7 +714,7 @@
   "img": "b_seville",
   "alt": "Plaza de España in Seville",
   "meta": "8 nights · Families · groups of 6+",
-  "trending": true,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Barcelona visit",
@@ -709,6 +732,7 @@
  },
  {
   "slug": "barcelona-to-the-basque-country-and-rioja",
+  "status": "draft",
   "name": "Barcelona to the Basque Country and Rioja",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -720,7 +744,7 @@
   "img": "b_sansebastian",
   "alt": "La Concha bay in San Sebastián",
   "meta": "9 nights · Self drive",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
@@ -728,6 +752,7 @@
  },
  {
   "slug": "madrid-andalucia-and-valencia",
+  "status": "draft",
   "name": "Madrid, Andalucía and Valencia",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -739,7 +764,7 @@
   "img": "b_sevillearch",
   "alt": "Arched colonnade at Plaza de España, Seville",
   "meta": "9 nights · Self drive",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
@@ -747,6 +772,7 @@
  },
  {
   "slug": "ribera-del-duero-and-haro-wine-country",
+  "status": "draft",
   "name": "Ribera del Duero and Haro wine country",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -758,7 +784,7 @@
   "img": "b_segovia",
   "alt": "The Roman aqueduct of Segovia",
   "meta": "6 nights · Self drive",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
@@ -766,6 +792,7 @@
  },
  {
   "slug": "madrid-malaga-seville-and-lisbon",
+  "status": "draft",
   "name": "Madrid, Málaga, Seville and Lisbon",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -777,7 +804,7 @@
   "img": "b_lisbontram",
   "alt": "A yellow tram in Lisbon",
   "meta": "10 nights · Honeymoon",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Visit Madrid",
@@ -796,6 +823,7 @@
  },
  {
   "slug": "porto-lisbon-and-the-azores",
+  "status": "draft",
   "name": "Porto, Lisbon and the Azores",
   "country": "Portugal",
   "dest": "Spain and Portugal",
@@ -807,7 +835,7 @@
   "img": "b_azores",
   "alt": "Green cliffs above the ocean in the Azores",
   "meta": "7 nights · Honeymoon",
-  "trending": true,
+  "featured": false,
   "days": [
    "Arrival in Porto",
    "Douro Valley excursion",
@@ -824,6 +852,7 @@
  },
  {
   "slug": "barcelona-mallorca-and-seville",
+  "status": "draft",
   "name": "Barcelona, Mallorca and Seville",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -835,7 +864,7 @@
   "img": "b_mallorca",
   "alt": "A turquoise cove in Mallorca",
   "meta": "6 nights · Honeymoon",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -851,6 +880,7 @@
  },
  {
   "slug": "madrid-seville-valencia-and-barcelona",
+  "status": "draft",
   "name": "Madrid, Seville, Valencia and Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -862,7 +892,7 @@
   "img": "b_sagrada",
   "alt": "The Sagrada Família in Barcelona",
   "meta": "8 nights · Students · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Prado visit",
@@ -880,6 +910,7 @@
  },
  {
   "slug": "enjoy-madrid",
+  "status": "draft",
   "name": "Enjoy Madrid",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -891,7 +922,7 @@
   "img": "b_madrid",
   "alt": "The Metropolis building on Gran Vía, Madrid",
   "meta": "4 nights · Students · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid visit",
@@ -905,6 +936,7 @@
  },
  {
   "slug": "madrid-andalucia-and-barcelona",
+  "status": "draft",
   "name": "Madrid, Andalucía and Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -916,7 +948,7 @@
   "img": "b_alhambra",
   "alt": "The Court of the Myrtles in the Alhambra, Granada",
   "meta": "7 nights · Students · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Toledo excursion",
@@ -933,6 +965,7 @@
  },
  {
   "slug": "barcelona-andalucia-and-levante",
+  "status": "draft",
   "name": "Barcelona, Andalucía and Levante",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -944,7 +977,7 @@
   "img": "b_valencia",
   "alt": "The City of Arts and Sciences in Valencia",
   "meta": "6 nights · Classic tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Barcelona-Zaragoza-Madrid",
@@ -960,6 +993,7 @@
  },
  {
   "slug": "all-spain",
+  "status": "draft",
   "name": "All Spain",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -971,7 +1005,7 @@
   "img": "b_toledo",
   "alt": "Toledo above the Tagus river",
   "meta": "15 nights · Classic tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid - Córdoba - Sevilla",
@@ -996,6 +1030,7 @@
  },
  {
   "slug": "andalucia-and-the-mediterranean-coast",
+  "status": "draft",
   "name": "Andalucía and the Mediterranean coast",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1007,7 +1042,7 @@
   "img": "b_malaga",
   "alt": "Rooftops of Málaga",
   "meta": "10 nights · Classic tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid - Mérida - Sevilla",
@@ -1027,6 +1062,7 @@
  },
  {
   "slug": "shopping-in-barcelona",
+  "status": "draft",
   "name": "Shopping in Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1038,7 +1074,7 @@
   "img": "b_barcelona",
   "alt": "Casa Batlló in Barcelona",
   "meta": "6 nights · Shopping",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Shopping tour",
@@ -1054,6 +1090,7 @@
  },
  {
   "slug": "shopping-in-madrid",
+  "status": "draft",
   "name": "Shopping in Madrid",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1065,7 +1102,7 @@
   "img": "b_madrid",
   "alt": "The Metropolis building on Gran Vía, Madrid",
   "meta": "5 nights · Shopping",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Shopping tour",
@@ -1080,6 +1117,7 @@
  },
  {
   "slug": "al-andalus-train-seville-and-granada",
+  "status": "draft",
   "name": "Al Andalus train: Seville and Granada",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1091,7 +1129,7 @@
   "img": "b_sevillearch",
   "alt": "Arched colonnade at Plaza de España, Seville",
   "meta": "8 nights · Luxury train",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
@@ -1099,6 +1137,7 @@
  },
  {
   "slug": "transcantabrico-train-san-sebastian-to-santiago",
+  "status": "draft",
   "name": "Transcantábrico train: San Sebastián to Santiago",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1110,7 +1149,7 @@
   "img": "b_picos",
   "alt": "A farmhouse below the Picos de Europa",
   "meta": "9 nights · Luxury train",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in San Sebastián",
    "San Sebastián – Bilbao – Carranza",
@@ -1129,6 +1168,7 @@
  },
  {
   "slug": "barcelona-madrid-seville-and-lisbon",
+  "status": "draft",
   "name": "Barcelona, Madrid, Seville and Lisbon",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -1140,7 +1180,7 @@
   "img": "b_lisbontram",
   "alt": "A yellow tram in Lisbon",
   "meta": "9 nights · City tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -1159,6 +1199,7 @@
  },
  {
   "slug": "spain-and-portugal-grand-tour",
+  "status": "draft",
   "name": "Spain and Portugal grand tour",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -1170,7 +1211,7 @@
   "img": "b_lisbonstreet",
   "alt": "A tram on a Lisbon hill street",
   "meta": "14 nights · City tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -1194,6 +1235,7 @@
  },
  {
   "slug": "madrid-to-barcelona-along-the-coast",
+  "status": "draft",
   "name": "Madrid to Barcelona along the coast",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1205,7 +1247,7 @@
   "img": "b_malaga",
   "alt": "Rooftops of Málaga",
   "meta": "10 nights · City tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Toledo excursion",
@@ -1225,6 +1267,7 @@
  },
  {
   "slug": "madrid-andalucia-valencia-and-barcelona",
+  "status": "draft",
   "name": "Madrid, Andalucía, Valencia and Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1236,7 +1279,7 @@
   "img": "b_cordoba",
   "alt": "Arches inside the Mezquita of Córdoba",
   "meta": "10 nights · Group tours · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid visit",
@@ -1256,6 +1299,7 @@
  },
  {
   "slug": "barcelona-valencia-andalucia-and-madrid",
+  "status": "draft",
   "name": "Barcelona, Valencia, Andalucía and Madrid",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1267,7 +1311,7 @@
   "img": "b_seville",
   "alt": "Plaza de España in Seville",
   "meta": "8 nights · Group tours · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -1285,6 +1329,7 @@
  },
  {
   "slug": "new-years-eve-dinner-cruise",
+  "status": "published",
   "name": "New Year's Eve dinner cruise",
   "country": "Dubai, UAE",
   "dest": "UAE",
@@ -1298,7 +1343,7 @@
   "img": "pDM",
   "alt": "Dubai Marina at night, with boats along the water",
   "meta": "31 Dec · 10 PM to 1 AM",
-  "trending": false,
+  "featured": false,
   "uae": true,
   "intro": "Ring in the New Year on a dinner cruise in Dubai Marina, with a festive buffet and live shows.",
   "inc": [

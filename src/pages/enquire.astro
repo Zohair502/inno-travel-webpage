@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import holidays from '../data/holidays.json';
-import { url } from '../lib/site.js';
-const names = Object.fromEntries(holidays.map((h) => [h.slug, `${h.name} (${h.country})`]));
+import { url, hasPage } from '../lib/site.js';
+const names = Object.fromEntries(holidays.filter(hasPage).map((h) => [h.slug, `${h.name} (${h.country})`]));
 ---
 <Base title="Enquire" noindex description="Tell us about your trip and we reply with a written quote.">
   <script type="application/json" id="hol" set:html={JSON.stringify(names)}></script>

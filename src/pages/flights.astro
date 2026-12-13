@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import tpl from '../components/globe.html?raw';
+import FlightDeals from '../components/FlightDeals.astro';
 ---
 <Base title="Flights" nav="flights" description="Flights from any city to anywhere. Send us your route and dates on WhatsApp and we reply with the flights and the best fare we can book.">
   <section id="gx-host" aria-label="Flight explorer"></section>
   <template id="gx-tpl" set:html={tpl}></template>
   <div class="wrap">
+    <FlightDeals />
     <div class="pagehead"><p class="kicker">Flights</p><h1 class="split">Send us your flight</h1><p>Tell us where and when, from any city to anywhere. Send it to us on WhatsApp and we reply with the flights and the best fare we can book.</p></div>
     <form id="flForm" class="flform" novalidate>
       <div class="grid2"><div class="field"><label for="f-from">From</label><input id="f-from" placeholder="City or airport" spellcheck="false" required></div><div class="field"><label for="f-to">To</label><input id="f-to" placeholder="City or airport" spellcheck="false" required></div></div>
