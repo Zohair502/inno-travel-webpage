@@ -44,3 +44,6 @@ export const AGENCY = {
   email: EMAIL, telephone: '+' + WA, sameAs: SOCIAL.map(([, u]) => u),
   address: { '@type': 'PostalAddress', streetAddress: 'Office B-27, Al Muteena, Deira', addressLocality: 'Dubai', addressCountry: 'AE' },
 };
+// flight deals (src/data/flight-deals.json): fare in the deal's own currency, never converted
+export const fare = (d) => `${d.currency} ${d.fare.toLocaleString('en-US')}`;
+export const dealAsk = (d) => `https://wa.me/${WA}?text=` + encodeURIComponent(`Hello InnoTravel, I'm interested in the flight deal ${d.fromCity} to ${d.toCity} (${d.out}${d.back ? ` to ${d.back}` : ''}) at ${fare(d)}.`);

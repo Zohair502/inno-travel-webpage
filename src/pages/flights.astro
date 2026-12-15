@@ -16,7 +16,7 @@ import FlightDeals from '../components/FlightDeals.astro';
       <div class="grid2"><div class="field"><label for="f-pax">Travellers</label><select id="f-pax"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 or more</option></select></div><div class="field"><label for="f-cab">Cabin</label><select id="f-cab"><option>Economy</option><option>Premium economy</option><option>Business</option><option>First</option></select></div></div>
       <div class="field"><label for="f-pick">Preferences <span class="muted">(optional: time of day, airline, budget)</span></label><input id="f-pick" placeholder="e.g. morning flight, Emirates if possible"></div>
       <div class="fl-actions"><button class="btn btn-primary" type="submit">Send on WhatsApp <Icon name="arrow" /></button></div>
-      <p class="muted fl-note" id="flNote" aria-live="polite">We give your request a reference number, and your WhatsApp opens with the message ready to send.</p>
+      <p class="muted fl-note" id="flNote" aria-live="polite">WhatsApp opens with your request and a reference number ready. It reaches us only when you press send.</p>
     </form>
     <p class="fine">Fares depend on seats when we book. Change and refund rules depend on the fare and are shown in your quote.</p>
   </div>
@@ -50,7 +50,7 @@ form.addEventListener('submit', (e) => {
   const ref = form.dataset.ref || newRef('IT-F'); form.dataset.ref = ref;
   const msg = `Hello InnoTravel, I'd like a flight quote.\nReference: ${ref}\nRoute: ${v('f-from')} to ${v('f-to')} (${ret ? 'return' : 'one way'})\nDepart: ${fdate(v('f-dep'))}` +
     (ret ? `\nReturn: ${fdate(ret)}` : '') + `\nTravellers: ${v('f-pax')}\nCabin: ${v('f-cab')}` + (v('f-pick') ? `\nPreferences: ${v('f-pick')}` : '');
-  note.textContent = `Reference ${ref}. Opening WhatsApp…`;
+  note.textContent = `Reference ${ref}. Opening WhatsApp: press send so it reaches us.`;
   window.open(waLink(msg), '_blank', 'noopener');
 });
 

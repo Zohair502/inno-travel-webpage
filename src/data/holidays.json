@@ -1,7 +1,7 @@
 [
  {
   "slug": "tbilisi-kazbegi-and-batumi",
-  "status": "published",
+  "status": "draft",
   "name": "Tbilisi, Kazbegi and Batumi",
   "country": "Georgia",
   "dest": "Georgia",
@@ -36,11 +36,16 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Dates on request."
+  "note": "Dates on request.",
+  "confirm": [
+   "travel dates or validity",
+   "selling price for those dates",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "baku-and-shahdag-in-winter",
-  "status": "published",
+  "status": "draft",
   "name": "Baku and Shahdag in winter",
   "country": "Azerbaijan",
   "dest": "Azerbaijan",
@@ -72,11 +77,16 @@
   ],
   "min": 1,
   "note": "For travel until 25 December 2026.",
-  "until": "2026-12-25"
+  "until": "2026-12-25",
+  "confirm": [
+   "price and dates (valid until 25 Dec 2026)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "bishkek-for-new-year",
-  "status": "published",
+  "status": "draft",
   "name": "Bishkek for New Year",
   "country": "Kyrgyzstan",
   "dest": "Kyrgyzstan",
@@ -110,11 +120,16 @@
   ],
   "min": 2,
   "note": "29 December 2026 to 2 January 2027. Price is for the 4-star Crown Hotel; other hotels on request.",
-  "until": "2027-01-02"
+  "until": "2027-01-02",
+  "confirm": [
+   "price for 29 Dec 2026 to 2 Jan 2027 (Crown Hotel)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "kuala-lumpur-for-new-year",
-  "status": "published",
+  "status": "draft",
   "name": "Kuala Lumpur for New Year",
   "country": "Malaysia",
   "dest": "Malaysia",
@@ -147,11 +162,17 @@
   ],
   "min": 1,
   "note": "For New Year 2026 to 2027.",
-  "review": "2027-01-01"
+  "review": "2027-01-01",
+  "confirm": [
+   "exact travel dates (only \"New Year 2026 to 2027\" known)",
+   "price",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-porto-and-lisbon-for-christmas",
-  "status": "published",
+  "status": "draft",
   "name": "Madrid, Porto and Lisbon for Christmas",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -195,7 +216,13 @@
   "min": 2,
   "note": "For travel in November and December 2026, with tourist-class hotels. Better hotels: first class from AED 8,585, superior from AED 10,240, premium from AED 11,820.",
   "intro": "Christmas lights and markets in Madrid, Vigo, Porto and Lisbon, with day trips to Toledo, Segovia, the Douro Valley and Sintra.",
-  "until": "2026-12-31"
+  "until": "2026-12-31",
+  "confirm": [
+   "departure dates in Nov and Dec 2026",
+   "prices per hotel class",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "porto-douro-and-santiago-food-trail",
@@ -224,7 +251,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 11,350) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "andalucia-olive-oil-route",
@@ -255,7 +288,13 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,875) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "san-fermin-in-pamplona",
@@ -285,7 +324,13 @@
   ],
   "min": 2,
   "note": "Departures until July 2027.",
-  "until": "2027-07-31"
+  "until": "2027-07-31",
+  "confirm": [
+   "price per person (AED 13,780) and which hotel classes and seasons to offer",
+   "departure dates (until July 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "las-fallas-in-valencia",
@@ -316,7 +361,13 @@
   ],
   "min": 2,
   "note": "Departures until March 2027.",
-  "until": "2027-03-31"
+  "until": "2027-03-31",
+  "confirm": [
+   "price per person (AED 4,480) and which hotel classes and seasons to offer",
+   "departure dates (until March 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "la-tomatina-and-the-east-coast",
@@ -347,7 +398,13 @@
   ],
   "min": 2,
   "note": "Departures until August 2027.",
-  "until": "2027-08-31"
+  "until": "2027-08-31",
+  "confirm": [
+   "price per person (AED 6,820) and which hotel classes and seasons to offer",
+   "departure dates (until August 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "ignatian-way-bilbao-to-barcelona",
@@ -376,7 +433,13 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 10,450) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "marian-route-fatima-lourdes-and-montserrat",
@@ -409,7 +472,13 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 12,150) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "camino-de-santiago-from-leon-350-km",
@@ -441,7 +510,13 @@
    "Departure"
   ],
   "min": 10,
-  "note": ""
+  "note": "",
+  "confirm": [
+   "price per person (AED 17,085) and which hotel classes and seasons to offer",
+   "departure dates",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-and-andalucia",
@@ -471,7 +546,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 8,800) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "andalucia-madrid-and-morocco",
@@ -503,7 +584,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 11,845) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "stargazing-in-tenerife-and-la-palma",
@@ -533,7 +620,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,480) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "birdwatching-in-seville-ronda-and-tarifa",
@@ -560,7 +653,13 @@
   ],
   "min": 4,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,580) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "whale-watching-in-tarifa-and-tenerife",
@@ -588,7 +687,13 @@
   ],
   "min": 4,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,670) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-or-barcelona-marathon",
@@ -610,7 +715,13 @@
   "featured": false,
   "days": [],
   "min": 2,
-  "note": ""
+  "note": "",
+  "confirm": [
+   "price per person (AED 3,705) and which hotel classes and seasons to offer",
+   "departure dates",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "skiing-in-sierra-nevada-granada",
@@ -642,7 +753,13 @@
    "Departure"
   ],
   "min": 2,
-  "note": ""
+  "note": "",
+  "confirm": [
+   "price per person (AED 5,970) and which hotel classes and seasons to offer",
+   "departure dates",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-lourdes-and-bilbao",
@@ -670,7 +787,13 @@
   ],
   "min": 6,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 6,230) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-valencia-and-madrid",
@@ -698,7 +821,13 @@
   ],
   "min": 6,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,645) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-to-madrid-via-andalucia",
@@ -728,7 +857,13 @@
   ],
   "min": 6,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,945) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-to-the-basque-country-and-rioja",
@@ -748,7 +883,13 @@
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,835) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-andalucia-and-valencia",
@@ -768,7 +909,13 @@
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,380) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "ribera-del-duero-and-haro-wine-country",
@@ -788,7 +935,13 @@
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,340) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-malaga-seville-and-lisbon",
@@ -819,7 +972,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 8,020) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "porto-lisbon-and-the-azores",
@@ -848,7 +1007,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 6,415) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-mallorca-and-seville",
@@ -876,7 +1041,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,665) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-seville-valencia-and-barcelona",
@@ -906,7 +1077,13 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,640) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "enjoy-madrid",
@@ -932,7 +1109,13 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 2,145) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-andalucia-and-barcelona",
@@ -961,7 +1144,13 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 6,250) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-andalucia-and-levante",
@@ -989,7 +1178,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,400) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "all-spain",
@@ -1026,7 +1221,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 12,105) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "andalucia-and-the-mediterranean-coast",
@@ -1058,7 +1259,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,880) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "shopping-in-barcelona",
@@ -1086,7 +1293,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,270) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "shopping-in-madrid",
@@ -1113,7 +1326,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,545) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "al-andalus-train-seville-and-granada",
@@ -1133,7 +1352,13 @@
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 38,935) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "transcantabrico-train-san-sebastian-to-santiago",
@@ -1164,7 +1389,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 50,520) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-madrid-seville-and-lisbon",
@@ -1195,7 +1426,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 6,395) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "spain-and-portugal-grand-tour",
@@ -1231,7 +1468,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 12,740) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-to-barcelona-along-the-coast",
@@ -1263,7 +1506,13 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 9,460) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-andalucia-valencia-and-barcelona",
@@ -1295,7 +1544,13 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 9,415) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-valencia-andalucia-and-madrid",
@@ -1325,11 +1580,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,210) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "new-years-eve-dinner-cruise",
-  "status": "published",
+  "status": "draft",
   "name": "New Year's Eve dinner cruise",
   "country": "Dubai, UAE",
   "dest": "UAE",
@@ -1357,6 +1618,97 @@
   "days": [],
   "min": 1,
   "note": "Price per person, children pay the same. Upper deck from AED 1,295. Half is paid when you book and the rest one week before; free cancellation until 8 days before.",
-  "until": "2026-12-31"
+  "until": "2026-12-31",
+  "confirm": [
+   "price AED 1,035 and upper deck AED 1,295",
+   "inclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
+ },
+ {
+  "status": "draft",
+  "price": null,
+  "nights": null,
+  "months": [],
+  "type": "",
+  "meta": "",
+  "featured": false,
+  "inc": [],
+  "exc": [],
+  "days": [],
+  "min": 1,
+  "note": "",
+  "slug": "doha-city-break",
+  "name": "Doha city break",
+  "country": "Qatar",
+  "dest": "Qatar",
+  "cc": "QA",
+  "img": "q",
+  "alt": "Doha's skyline across the water at dusk",
+  "confirm": [
+   "nights and travel dates",
+   "price per person in AED, by group size",
+   "inclusions and exclusions",
+   "departure city",
+   "photo rights",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
+ },
+ {
+  "status": "draft",
+  "price": null,
+  "nights": null,
+  "months": [],
+  "type": "",
+  "meta": "",
+  "featured": false,
+  "inc": [],
+  "exc": [],
+  "days": [],
+  "min": 1,
+  "note": "",
+  "slug": "kuala-lumpur-and-langkawi",
+  "name": "Kuala Lumpur and Langkawi",
+  "country": "Malaysia",
+  "dest": "Malaysia",
+  "cc": "MY",
+  "img": "m",
+  "alt": "Kuala Lumpur skyline at night",
+  "confirm": [
+   "price per person in AED",
+   "nights and travel dates",
+   "inclusions and exclusions",
+   "departure city",
+   "photo rights",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
+ },
+ {
+  "status": "draft",
+  "price": null,
+  "nights": 10,
+  "months": [],
+  "type": "",
+  "meta": "",
+  "featured": false,
+  "inc": [],
+  "exc": [],
+  "days": [],
+  "min": 1,
+  "note": "",
+  "slug": "jakarta-and-bali",
+  "name": "Jakarta and Bali",
+  "country": "Indonesia",
+  "dest": "Indonesia",
+  "cc": "ID",
+  "img": "",
+  "alt": "",
+  "confirm": [
+   "year of the 20 to 30 May dates, and whether they are fixed departures",
+   "price per person in AED",
+   "inclusions and exclusions",
+   "a photo",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  }
 ]

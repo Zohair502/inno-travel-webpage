@@ -1,0 +1,20 @@
+---
+// One shareable page per confirmed flight deal. Drafts get no page; an ended deal keeps its page (noindex) so shared links still explain it.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import deals from '../../../data/flight-deals.json';
+import { url, offline, hasPage, statusLine, longDate, fare, dealAsk } from '../../../lib/site.js';
+export const getStaticPaths = () => deals.filter(hasPage).map((d) => ({ params: { id: d.id }, props: { d } }));
+const { d } = Astro.props;
+const over = offline(d), route = `${d.fromCity} to ${d.toCity}`, when = `${longDate(d.out)}${d.back ? ` to ${longDate(d.back)}` : ', one way'}`;
+const description = over ? `Flight deal ${route}. ${statusLine(d)} Ask us for a current fare.` : `Flight deal ${route}, ${when}: ${fare(d)} ${d.basis}. Book by ${longDate(d.until)}.`;
+---
+<Base title={`Flights ${route}`} nav="flights" description={description} noindex={over}>
+  <div class="wrap">
+    <div class="pagehead"><p class="kicker">Flight deal</p><h1 class="split">{d.fromCity} ({d.from}) → {d.toCity} ({d.to})</h1><p>{when}</p></div>
+    {over ? <div class="buyline"><p class="pk-ended">{statusLine(d)}</p><a class="btn btn-primary" href={url('flights/')}>Ask for a current fare <Icon name="arrow" /></a></div> : <>
+      <div class="buyline"><div class="price num">{fare(d)}<small>{d.basis}</small></div><a class="btn btn-primary" href={dealAsk(d)} target="_blank" rel="noopener">Ask about this deal <Icon name="chat" /></a></div>
+      <p class="muted" style="max-width:60ch;font-size:18px;margin:24px 0 96px">Book by {longDate(d.until)}. {d.conditions} We confirm the fare in writing before you pay.</p>
+    </>}
+  </div>
+</Base>
