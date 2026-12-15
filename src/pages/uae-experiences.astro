@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import holidays from '../data/holidays.json';
+import { offline, offFrom, url, aed, WA } from '../lib/site.js';
+// Only published, current UAE offers. Ended or draft offers never get a link.
+const list = holidays.filter((h) => h.uae && !offline(h));
+const ask = `https://wa.me/${WA}?text=` + encodeURIComponent("Hello InnoTravel, I'd like to plan something in the UAE.");
+---
+<Base title="UAE experiences" nav="uae" description="Experiences in the UAE, priced per person in AED and planned with you by InnoTravel in Dubai.">
+  <div class="wrap">
+    <div class="pagehead"><p class="kicker">UAE experiences</p><h1 class="split">Things to do in the UAE</h1><p>Experiences in the UAE, priced per person in AED. Tell us what you'd like to do and we reply with a written quote.</p></div>
+    {list.length > 0 && (
+      <ul class="lib" id="lib">
+        {list.map((h) => (
+          <li class="pkg" data-off={offFrom(h)}><a href={url(`holidays/${h.slug}/`)}>
+            <div class="pimg"><img src={url(`img/${h.img}.jpg`)} alt={h.alt} loading="lazy"></div>
+            <div><div class="pc">{h.country}</div><h3>{h.name}</h3><div class="pm">{h.meta}</div><div class="pp"><span>per person from</span><b class="num">{aed(h.price)}</b></div></div>
+          </a></li>
+        ))}
+      </ul>
+    )}
+    <div class="empty" id="uaeEmpty" hidden={list.length > 0}>
+      <h2 style="font-size:clamp(28px,3.4vw,40px)">No UAE experiences are open for booking right now.</h2>
+      <p class="muted">Tell us what you'd like to do in the UAE, and when. We put it together and reply with a written quote.</p>
+      <div class="acts" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href={url('enquire/')}>Tell us your plans <Icon name="arrow" /></a><a class="btn btn-line" href={ask} target="_blank" rel="noopener">Ask on WhatsApp <Icon name="chat" /></a></div>
+    </div>
+  </div>
+</Base>
+
+<script>
+// offers that ended since the build are removed by common.js; show the empty state if none are left
+import '../scripts/common.js';
+if (!document.querySelector('#lib .pkg')) document.getElementById('uaeEmpty').hidden = false;
+</script>

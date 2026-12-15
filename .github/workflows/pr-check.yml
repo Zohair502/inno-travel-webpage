@@ -1,0 +1,27 @@
+name: PR check
+# Runs on every pull request: data check, then both builds. Builds only; nothing is deployed or published.
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - name: Preview build (noindex, under /inno-travel-webpage/)
+        env: { BASE_PATH: /inno-travel-webpage, SITE_URL: https://zohair502.github.io }
+        run: |
+          npm run build
+          grep -q 'name="robots" content="noindex"' dist/index.html
+          rm -rf dist
+      - name: Production build (indexable, canonical on inno.travel)
+        run: |
+          npm run build
+          ! grep -q 'name="robots" content="noindex"' dist/index.html
+          grep -q '<link rel="canonical" href="https://inno.travel/">' dist/index.html
+          grep -q 'Sitemap: https://inno.travel/sitemap.xml' dist/robots.txt
+          ! grep -rq 'inno-travel-webpage' dist --include=*.html

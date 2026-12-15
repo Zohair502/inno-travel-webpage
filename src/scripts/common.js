@@ -55,7 +55,7 @@ if (!reduce) {
 }
 
 /* reference numbers for enquiries sent on WhatsApp */
-// shortcut: made in the browser (date + random), not saved anywhere; phase 2 saves enquiries and numbers them on a server
+// shortcut: made in the browser (date + random), not saved anywhere; saving enquiries on a server (with a server-issued reference) is a launch blocker, see docs/launch-checklist.md
 export function newRef(prefix = 'IT') {
   const d = new Date(), p = (n) => String(n).padStart(2, '0');
   return `${prefix}-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${String(Math.floor(Math.random() * 1e4)).padStart(4, '0')}`;

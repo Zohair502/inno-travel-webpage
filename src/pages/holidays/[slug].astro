@@ -3,19 +3,19 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import holidays from '../../data/holidays.json';
 import { PASSPORTS } from '../../scripts/visa.js';
-import { url, canon, aed, WA, ended, offline, longDate } from '../../lib/site.js';
-export const getStaticPaths = () => holidays.map((h) => ({ params: { slug: h.slug }, props: { h } }));
+import { url, canon, aed, WA, offline, hasPage, statusLine, longDate } from '../../lib/site.js';
+export const getStaticPaths = () => holidays.filter(hasPage).map((h) => ({ params: { slug: h.slug }, props: { h } }));
 const { h } = Astro.props;
 const basis = h.uae ? 'per person' : 'per person from, double room';
 const ask = `https://wa.me/${WA}?text=` + encodeURIComponent(`Hello InnoTravel, I'm interested in "${h.name}" (${h.country}).`);
-const over = offline(h), status = ended(h) ? `This offer ended on ${longDate(h.until)}.` : 'We are updating the dates for this offer.', basisLong = h.uae ? 'per person' : 'per person, sharing a double room';
+const over = offline(h), status = statusLine(h), basisLong = h.uae ? 'per person' : 'per person, sharing a double room';
 const description = over ? `${h.name}, ${h.country}. ${status} Ask us for current dates and prices.`
   : `${h.name}, ${h.country}: ${h.meta}. From ${aed(h.price)} ${basisLong}.${h.until ? ` For travel until ${longDate(h.until)}.` : ''}`;
-// Offer data mirrors the page: AED, from-price per person, last travel date when confirmed; none once ended or under review.
+// Offer data mirrors the page: AED from-price per person and its conditions. No availability or booking deadline: neither is confirmed. None once the offer is not current.
 const jsonld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: h.name, description, image: canon(`img/${h.img}.jpg`), url: canon(`holidays/${h.slug}/`),
   provider: { '@type': 'TravelAgency', '@id': canon('#agency'), name: 'InnoTravel', url: canon() },
-  ...(!over && { offers: { '@type': 'Offer', price: h.price, priceCurrency: 'AED', availability: 'https://schema.org/InStock', url: canon(`holidays/${h.slug}/`),
-    description: `From ${aed(h.price)} ${basisLong}. ${h.note}`.trim(), ...(h.until && { validThrough: h.until }) } }) };
+  ...(!over && { offers: { '@type': 'Offer', price: h.price, priceCurrency: 'AED', url: canon(`holidays/${h.slug}/`),
+    description: `From ${aed(h.price)} ${basisLong}. ${h.note}`.trim() } }) };
 const sections = [['inc', "What's included"], h.days.length && ['days', 'Day by day'], ['visa', 'Visa'], ['price', 'Price and conditions']].filter(Boolean);
 ---
 <Base title={h.name} nav={h.uae ? 'uae' : 'holidays'} description={description} jsonld={jsonld} noindex={over}>

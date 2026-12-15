@@ -1,6 +1,7 @@
 [
  {
   "slug": "tbilisi-kazbegi-and-batumi",
+  "status": "draft",
   "name": "Tbilisi, Kazbegi and Batumi",
   "country": "Georgia",
   "dest": "Georgia",
@@ -12,7 +13,7 @@
   "img": "pGE",
   "alt": "Tbilisi's old town and hills at sunset",
   "meta": "6 nights · Dates on request",
-  "trending": true,
+  "featured": true,
   "inc": [
    "5-star hotels with daily breakfast: 2 nights Tbilisi, 2 nights Batumi, 2 nights Tbilisi",
    "Airport transfers",
@@ -35,10 +36,16 @@
    "Departure"
   ],
   "min": 2,
-  "note": "Dates on request."
+  "note": "Dates on request.",
+  "confirm": [
+   "travel dates or validity",
+   "selling price for those dates",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "baku-and-shahdag-in-winter",
+  "status": "draft",
   "name": "Baku and Shahdag in winter",
   "country": "Azerbaijan",
   "dest": "Azerbaijan",
@@ -53,7 +60,7 @@
   "img": "pAZ",
   "alt": "The Flame Towers in Baku",
   "meta": "3 nights · Until 25 Dec",
-  "trending": true,
+  "featured": true,
   "inc": [
    "4-star hotel with daily breakfast",
    "Shahdag cable car",
@@ -70,10 +77,16 @@
   ],
   "min": 1,
   "note": "For travel until 25 December 2026.",
-  "until": "2026-12-25"
+  "until": "2026-12-25",
+  "confirm": [
+   "price and dates (valid until 25 Dec 2026)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "bishkek-for-new-year",
+  "status": "draft",
   "name": "Bishkek for New Year",
   "country": "Kyrgyzstan",
   "dest": "Kyrgyzstan",
@@ -88,7 +101,7 @@
   "img": "pKG",
   "alt": "Snow-capped peak above the forest in Ala Archa",
   "meta": "4 nights · 29 Dec to 2 Jan",
-  "trending": true,
+  "featured": true,
   "inc": [
    "4-star hotel with daily breakfast",
    "Airport transfers",
@@ -107,10 +120,16 @@
   ],
   "min": 2,
   "note": "29 December 2026 to 2 January 2027. Price is for the 4-star Crown Hotel; other hotels on request.",
-  "until": "2027-01-02"
+  "until": "2027-01-02",
+  "confirm": [
+   "price for 29 Dec 2026 to 2 Jan 2027 (Crown Hotel)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "kuala-lumpur-for-new-year",
+  "status": "draft",
   "name": "Kuala Lumpur for New Year",
   "country": "Malaysia",
   "dest": "Malaysia",
@@ -125,7 +144,7 @@
   "img": "pMY",
   "alt": "The Petronas Twin Towers lit up at night",
   "meta": "3 nights · New Year 2026 to 2027",
-  "trending": true,
+  "featured": true,
   "inc": [
    "4-star hotel with daily breakfast",
    "Airport transfers",
@@ -143,10 +162,17 @@
   ],
   "min": 1,
   "note": "For New Year 2026 to 2027.",
-  "review": "2027-01-01"
+  "review": "2027-01-01",
+  "confirm": [
+   "exact travel dates (only \"New Year 2026 to 2027\" known)",
+   "price",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-porto-and-lisbon-for-christmas",
+  "status": "draft",
   "name": "Madrid, Porto and Lisbon for Christmas",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -161,7 +187,7 @@
   "img": "pES",
   "alt": "Porto's old town and the Dom Luís I bridge over the Douro",
   "meta": "8 nights · Madrid, Vigo, Porto, Lisbon",
-  "trending": true,
+  "featured": true,
   "inc": [
    "Hotels with daily breakfast",
    "2 nights each in Madrid, Vigo, Porto and Lisbon",
@@ -190,10 +216,17 @@
   "min": 2,
   "note": "For travel in November and December 2026, with tourist-class hotels. Better hotels: first class from AED 8,585, superior from AED 10,240, premium from AED 11,820.",
   "intro": "Christmas lights and markets in Madrid, Vigo, Porto and Lisbon, with day trips to Toledo, Segovia, the Douro Valley and Sintra.",
-  "until": "2026-12-31"
+  "until": "2026-12-31",
+  "confirm": [
+   "departure dates in Nov and Dec 2026",
+   "prices per hotel class",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "porto-douro-and-santiago-food-trail",
+  "status": "draft",
   "name": "Porto, Douro and Santiago food trail",
   "country": "Portugal and Spain",
   "dest": "Spain and Portugal",
@@ -205,7 +238,7 @@
   "img": "b_douro",
   "alt": "Terraced vineyards in the Douro Valley",
   "meta": "7 nights · Food and wine",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Porto",
    "Douro valley excursion",
@@ -218,10 +251,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 11,350) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "andalucia-olive-oil-route",
+  "status": "draft",
   "name": "Andalucía olive oil route",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -233,7 +273,7 @@
   "img": "b_olive",
   "alt": "Rows of olive trees",
   "meta": "9 nights · Food and wine · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Sevilla",
    "Sevilla visit",
@@ -248,10 +288,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,875) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "san-fermin-in-pamplona",
+  "status": "draft",
   "name": "San Fermín in Pamplona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -265,7 +312,7 @@
   "img": "b_pamplona",
   "alt": "Crowds in a Pamplona street during San Fermín",
   "meta": "6 nights · Festivals",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid & Toledo",
@@ -277,10 +324,17 @@
   ],
   "min": 2,
   "note": "Departures until July 2027.",
-  "until": "2027-07-31"
+  "until": "2027-07-31",
+  "confirm": [
+   "price per person (AED 13,780) and which hotel classes and seasons to offer",
+   "departure dates (until July 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "las-fallas-in-valencia",
+  "status": "draft",
   "name": "Las Fallas in Valencia",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -294,7 +348,7 @@
   "img": "b_fallas",
   "alt": "A giant Fallas sculpture in a Valencia street",
   "meta": "7 nights · Festivals",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona – 13th March",
    "Barcelona visit – 14th March",
@@ -307,10 +361,17 @@
   ],
   "min": 2,
   "note": "Departures until March 2027.",
-  "until": "2027-03-31"
+  "until": "2027-03-31",
+  "confirm": [
+   "price per person (AED 4,480) and which hotel classes and seasons to offer",
+   "departure dates (until March 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "la-tomatina-and-the-east-coast",
+  "status": "draft",
   "name": "La Tomatina and the east coast",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -324,7 +385,7 @@
   "img": "b_valenciaold",
   "alt": "A narrow old street in Valencia",
   "meta": "9 nights · Festivals",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -337,10 +398,17 @@
   ],
   "min": 2,
   "note": "Departures until August 2027.",
-  "until": "2027-08-31"
+  "until": "2027-08-31",
+  "confirm": [
+   "price per person (AED 6,820) and which hotel classes and seasons to offer",
+   "departure dates (until August 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "ignatian-way-bilbao-to-barcelona",
+  "status": "draft",
   "name": "Ignatian way: Bilbao to Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -352,7 +420,7 @@
   "img": "b_bilbao",
   "alt": "The Guggenheim Museum in Bilbao",
   "meta": "7 nights · Faith · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Bilbao",
    "Rioja Heritage",
@@ -365,10 +433,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 10,450) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "marian-route-fatima-lourdes-and-montserrat",
+  "status": "draft",
   "name": "Marian route: Fátima, Lourdes and Montserrat",
   "country": "Portugal, Spain and France",
   "dest": "Spain and Portugal",
@@ -380,7 +455,7 @@
   "img": "b_montserrat",
   "alt": "Montserrat monastery below its rocky peaks",
   "meta": "11 nights · Faith · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Lisbon",
    "Discovering Lisbon",
@@ -397,10 +472,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 12,150) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "camino-de-santiago-from-leon-350-km",
+  "status": "draft",
   "name": "Camino de Santiago from León (350 km)",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -412,7 +494,7 @@
   "img": "b_santiago",
   "alt": "Stone steps by the cathedral in Santiago de Compostela",
   "meta": "11 nights · Faith · groups of 10+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Travel from Madrid to León",
    "León to Ponferrada",
@@ -428,10 +510,17 @@
    "Departure"
   ],
   "min": 10,
-  "note": ""
+  "note": "",
+  "confirm": [
+   "price per person (AED 17,085) and which hotel classes and seasons to offer",
+   "departure dates",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-and-andalucia",
+  "status": "draft",
   "name": "Madrid and Andalucía",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -443,7 +532,7 @@
   "img": "b_cordoba",
   "alt": "Arches inside the Mezquita of Córdoba",
   "meta": "8 nights · Islamic heritage",
-  "trending": true,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Toledo excursion",
@@ -457,10 +546,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 8,800) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "andalucia-madrid-and-morocco",
+  "status": "draft",
   "name": "Andalucía, Madrid and Morocco",
   "country": "Spain and Morocco",
   "dest": "Spain and Portugal",
@@ -472,7 +568,7 @@
   "img": "b_chefchaouen",
   "alt": "The blue town of Chefchaouen, Morocco",
   "meta": "10 nights · Islamic heritage",
-  "trending": true,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Toledo excursion",
@@ -488,10 +584,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 11,845) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "stargazing-in-tenerife-and-la-palma",
+  "status": "draft",
   "name": "Stargazing in Tenerife and La Palma",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -503,7 +606,7 @@
   "img": "b_teide",
   "alt": "Stars over the volcanic peaks of Tenerife",
   "meta": "8 nights · Nature",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "From Madrid to Tenerife",
@@ -517,10 +620,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,480) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "birdwatching-in-seville-ronda-and-tarifa",
+  "status": "draft",
   "name": "Birdwatching in Seville, Ronda and Tarifa",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -532,7 +642,7 @@
   "img": "b_ronda",
   "alt": "The Puente Nuevo bridge in Ronda",
   "meta": "5 nights · Nature",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Sevilla",
    "Doñana park",
@@ -543,10 +653,17 @@
   ],
   "min": 4,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,580) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "whale-watching-in-tarifa-and-tenerife",
+  "status": "draft",
   "name": "Whale watching in Tarifa and Tenerife",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -558,7 +675,7 @@
   "img": "b_whale",
   "alt": "Humpback whales breaking the surface",
   "meta": "6 nights · Nature",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Tarifa",
    "Tarifa",
@@ -570,10 +687,17 @@
   ],
   "min": 4,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,670) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-or-barcelona-marathon",
+  "status": "draft",
   "name": "Madrid or Barcelona marathon",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -588,13 +712,20 @@
   "img": "b_marathon",
   "alt": "Runners in a city marathon",
   "meta": "4 nights · Sport",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
-  "note": ""
+  "note": "",
+  "confirm": [
+   "price per person (AED 3,705) and which hotel classes and seasons to offer",
+   "departure dates",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "skiing-in-sierra-nevada-granada",
+  "status": "draft",
   "name": "Skiing in Sierra Nevada, Granada",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -612,7 +743,7 @@
   "img": "b_alhambra",
   "alt": "The Court of the Myrtles in the Alhambra, Granada",
   "meta": "5 nights · Sport",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Granada",
    "Alhambra & Granada visit",
@@ -622,10 +753,17 @@
    "Departure"
   ],
   "min": 2,
-  "note": ""
+  "note": "",
+  "confirm": [
+   "price per person (AED 5,970) and which hotel classes and seasons to offer",
+   "departure dates",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-lourdes-and-bilbao",
+  "status": "draft",
   "name": "Barcelona, Lourdes and Bilbao",
   "country": "Spain and France",
   "dest": "Spain and Portugal",
@@ -637,7 +775,7 @@
   "img": "b_barcelona",
   "alt": "Casa Batlló in Barcelona",
   "meta": "6 nights · Families · groups of 6+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Barcelona visit",
@@ -649,10 +787,17 @@
   ],
   "min": 6,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 6,230) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-valencia-and-madrid",
+  "status": "draft",
   "name": "Barcelona, Valencia and Madrid",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -664,7 +809,7 @@
   "img": "b_valencia",
   "alt": "The City of Arts and Sciences in Valencia",
   "meta": "6 nights · Families · groups of 6+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Barcelona visit",
@@ -676,10 +821,17 @@
   ],
   "min": 6,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,645) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-to-madrid-via-andalucia",
+  "status": "draft",
   "name": "Barcelona to Madrid via Andalucía",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -691,7 +843,7 @@
   "img": "b_seville",
   "alt": "Plaza de España in Seville",
   "meta": "8 nights · Families · groups of 6+",
-  "trending": true,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Barcelona visit",
@@ -705,10 +857,17 @@
   ],
   "min": 6,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,945) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-to-the-basque-country-and-rioja",
+  "status": "draft",
   "name": "Barcelona to the Basque Country and Rioja",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -720,14 +879,21 @@
   "img": "b_sansebastian",
   "alt": "La Concha bay in San Sebastián",
   "meta": "9 nights · Self drive",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,835) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-andalucia-and-valencia",
+  "status": "draft",
   "name": "Madrid, Andalucía and Valencia",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -739,14 +905,21 @@
   "img": "b_sevillearch",
   "alt": "Arched colonnade at Plaza de España, Seville",
   "meta": "9 nights · Self drive",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,380) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "ribera-del-duero-and-haro-wine-country",
+  "status": "draft",
   "name": "Ribera del Duero and Haro wine country",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -758,14 +931,21 @@
   "img": "b_segovia",
   "alt": "The Roman aqueduct of Segovia",
   "meta": "6 nights · Self drive",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,340) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-malaga-seville-and-lisbon",
+  "status": "draft",
   "name": "Madrid, Málaga, Seville and Lisbon",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -777,7 +957,7 @@
   "img": "b_lisbontram",
   "alt": "A yellow tram in Lisbon",
   "meta": "10 nights · Honeymoon",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Visit Madrid",
@@ -792,10 +972,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 8,020) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "porto-lisbon-and-the-azores",
+  "status": "draft",
   "name": "Porto, Lisbon and the Azores",
   "country": "Portugal",
   "dest": "Spain and Portugal",
@@ -807,7 +994,7 @@
   "img": "b_azores",
   "alt": "Green cliffs above the ocean in the Azores",
   "meta": "7 nights · Honeymoon",
-  "trending": true,
+  "featured": false,
   "days": [
    "Arrival in Porto",
    "Douro Valley excursion",
@@ -820,10 +1007,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 6,415) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-mallorca-and-seville",
+  "status": "draft",
   "name": "Barcelona, Mallorca and Seville",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -835,7 +1029,7 @@
   "img": "b_mallorca",
   "alt": "A turquoise cove in Mallorca",
   "meta": "6 nights · Honeymoon",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -847,10 +1041,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,665) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-seville-valencia-and-barcelona",
+  "status": "draft",
   "name": "Madrid, Seville, Valencia and Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -862,7 +1063,7 @@
   "img": "b_sagrada",
   "alt": "The Sagrada Família in Barcelona",
   "meta": "8 nights · Students · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Prado visit",
@@ -876,10 +1077,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,640) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "enjoy-madrid",
+  "status": "draft",
   "name": "Enjoy Madrid",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -891,7 +1099,7 @@
   "img": "b_madrid",
   "alt": "The Metropolis building on Gran Vía, Madrid",
   "meta": "4 nights · Students · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid visit",
@@ -901,10 +1109,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 2,145) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-andalucia-and-barcelona",
+  "status": "draft",
   "name": "Madrid, Andalucía and Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -916,7 +1131,7 @@
   "img": "b_alhambra",
   "alt": "The Court of the Myrtles in the Alhambra, Granada",
   "meta": "7 nights · Students · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Toledo excursion",
@@ -929,10 +1144,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 6,250) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-andalucia-and-levante",
+  "status": "draft",
   "name": "Barcelona, Andalucía and Levante",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -944,7 +1166,7 @@
   "img": "b_valencia",
   "alt": "The City of Arts and Sciences in Valencia",
   "meta": "6 nights · Classic tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Barcelona-Zaragoza-Madrid",
@@ -956,10 +1178,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,400) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "all-spain",
+  "status": "draft",
   "name": "All Spain",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -971,7 +1200,7 @@
   "img": "b_toledo",
   "alt": "Toledo above the Tagus river",
   "meta": "15 nights · Classic tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid - Córdoba - Sevilla",
@@ -992,10 +1221,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 12,105) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "andalucia-and-the-mediterranean-coast",
+  "status": "draft",
   "name": "Andalucía and the Mediterranean coast",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1007,7 +1243,7 @@
   "img": "b_malaga",
   "alt": "Rooftops of Málaga",
   "meta": "10 nights · Classic tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid - Mérida - Sevilla",
@@ -1023,10 +1259,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,880) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "shopping-in-barcelona",
+  "status": "draft",
   "name": "Shopping in Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1038,7 +1281,7 @@
   "img": "b_barcelona",
   "alt": "Casa Batlló in Barcelona",
   "meta": "6 nights · Shopping",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Shopping tour",
@@ -1050,10 +1293,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 4,270) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "shopping-in-madrid",
+  "status": "draft",
   "name": "Shopping in Madrid",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1065,7 +1315,7 @@
   "img": "b_madrid",
   "alt": "The Metropolis building on Gran Vía, Madrid",
   "meta": "5 nights · Shopping",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Shopping tour",
@@ -1076,10 +1326,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 5,545) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "al-andalus-train-seville-and-granada",
+  "status": "draft",
   "name": "Al Andalus train: Seville and Granada",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1091,14 +1348,21 @@
   "img": "b_sevillearch",
   "alt": "Arched colonnade at Plaza de España, Seville",
   "meta": "8 nights · Luxury train",
-  "trending": false,
+  "featured": false,
   "days": [],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 38,935) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "transcantabrico-train-san-sebastian-to-santiago",
+  "status": "draft",
   "name": "Transcantábrico train: San Sebastián to Santiago",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1110,7 +1374,7 @@
   "img": "b_picos",
   "alt": "A farmhouse below the Picos de Europa",
   "meta": "9 nights · Luxury train",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in San Sebastián",
    "San Sebastián – Bilbao – Carranza",
@@ -1125,10 +1389,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 50,520) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-madrid-seville-and-lisbon",
+  "status": "draft",
   "name": "Barcelona, Madrid, Seville and Lisbon",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -1140,7 +1411,7 @@
   "img": "b_lisbontram",
   "alt": "A yellow tram in Lisbon",
   "meta": "9 nights · City tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -1155,10 +1426,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 6,395) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "spain-and-portugal-grand-tour",
+  "status": "draft",
   "name": "Spain and Portugal grand tour",
   "country": "Spain and Portugal",
   "dest": "Spain and Portugal",
@@ -1170,7 +1448,7 @@
   "img": "b_lisbonstreet",
   "alt": "A tram on a Lisbon hill street",
   "meta": "14 nights · City tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -1190,10 +1468,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 12,740) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-to-barcelona-along-the-coast",
+  "status": "draft",
   "name": "Madrid to Barcelona along the coast",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1205,7 +1490,7 @@
   "img": "b_malaga",
   "alt": "Rooftops of Málaga",
   "meta": "10 nights · City tours",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Toledo excursion",
@@ -1221,10 +1506,17 @@
   ],
   "min": 2,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 9,460) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "madrid-andalucia-valencia-and-barcelona",
+  "status": "draft",
   "name": "Madrid, Andalucía, Valencia and Barcelona",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1236,7 +1528,7 @@
   "img": "b_cordoba",
   "alt": "Arches inside the Mezquita of Córdoba",
   "meta": "10 nights · Group tours · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Madrid",
    "Madrid visit",
@@ -1252,10 +1544,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 9,415) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "barcelona-valencia-andalucia-and-madrid",
+  "status": "draft",
   "name": "Barcelona, Valencia, Andalucía and Madrid",
   "country": "Spain",
   "dest": "Spain and Portugal",
@@ -1267,7 +1566,7 @@
   "img": "b_seville",
   "alt": "Plaza de España in Seville",
   "meta": "8 nights · Group tours · groups of 15+",
-  "trending": false,
+  "featured": false,
   "days": [
    "Arrival in Barcelona",
    "Montserrat excursion",
@@ -1281,10 +1580,17 @@
   ],
   "min": 15,
   "note": "Departures until October 2027.",
-  "until": "2027-10-31"
+  "until": "2027-10-31",
+  "confirm": [
+   "price per person (AED 7,210) and which hotel classes and seasons to offer",
+   "departure dates (until October 2027)",
+   "inclusions and exclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  },
  {
   "slug": "new-years-eve-dinner-cruise",
+  "status": "draft",
   "name": "New Year's Eve dinner cruise",
   "country": "Dubai, UAE",
   "dest": "UAE",
@@ -1298,7 +1604,7 @@
   "img": "pDM",
   "alt": "Dubai Marina at night, with boats along the water",
   "meta": "31 Dec · 10 PM to 1 AM",
-  "trending": false,
+  "featured": false,
   "uae": true,
   "intro": "Ring in the New Year on a dinner cruise in Dubai Marina, with a festive buffet and live shows.",
   "inc": [
@@ -1312,6 +1618,97 @@
   "days": [],
   "min": 1,
   "note": "Price per person, children pay the same. Upper deck from AED 1,295. Half is paid when you book and the rest one week before; free cancellation until 8 days before.",
-  "until": "2026-12-31"
+  "until": "2026-12-31",
+  "confirm": [
+   "price AED 1,035 and upper deck AED 1,295",
+   "inclusions",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
+ },
+ {
+  "status": "draft",
+  "price": null,
+  "nights": null,
+  "months": [],
+  "type": "",
+  "meta": "",
+  "featured": false,
+  "inc": [],
+  "exc": [],
+  "days": [],
+  "min": 1,
+  "note": "",
+  "slug": "doha-city-break",
+  "name": "Doha city break",
+  "country": "Qatar",
+  "dest": "Qatar",
+  "cc": "QA",
+  "img": "q",
+  "alt": "Doha's skyline across the water at dusk",
+  "confirm": [
+   "nights and travel dates",
+   "price per person in AED, by group size",
+   "inclusions and exclusions",
+   "departure city",
+   "photo rights",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
+ },
+ {
+  "status": "draft",
+  "price": null,
+  "nights": null,
+  "months": [],
+  "type": "",
+  "meta": "",
+  "featured": false,
+  "inc": [],
+  "exc": [],
+  "days": [],
+  "min": 1,
+  "note": "",
+  "slug": "kuala-lumpur-and-langkawi",
+  "name": "Kuala Lumpur and Langkawi",
+  "country": "Malaysia",
+  "dest": "Malaysia",
+  "cc": "MY",
+  "img": "m",
+  "alt": "Kuala Lumpur skyline at night",
+  "confirm": [
+   "price per person in AED",
+   "nights and travel dates",
+   "inclusions and exclusions",
+   "departure city",
+   "photo rights",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
+ },
+ {
+  "status": "draft",
+  "price": null,
+  "nights": 10,
+  "months": [],
+  "type": "",
+  "meta": "",
+  "featured": false,
+  "inc": [],
+  "exc": [],
+  "days": [],
+  "min": 1,
+  "note": "",
+  "slug": "jakarta-and-bali",
+  "name": "Jakarta and Bali",
+  "country": "Indonesia",
+  "dest": "Indonesia",
+  "cc": "ID",
+  "img": "",
+  "alt": "",
+  "confirm": [
+   "year of the 20 to 30 May dates, and whether they are fixed departures",
+   "price per person in AED",
+   "inclusions and exclusions",
+   "a photo",
+   "booking conditions (deposit, payment dates, cancellation and changes)"
+  ]
  }
 ]

@@ -1,28 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import FlightDeals from '../components/FlightDeals.astro';
 import holidays from '../data/holidays.json';
 import { url, aed, offline, offFrom, AGENCY } from '../lib/site.js';
-const trending = holidays.filter((h) => h.trending && !offline(h));
-const cruise = holidays.find((h) => h.uae);
+const featured = holidays.filter((h) => h.featured && !offline(h));
 ---
 <Base jsonld={{ '@context': 'https://schema.org', ...AGENCY }}>
   <div class="wrap hero">
     <h1 class="split">Holidays around the world, <span class="blue">planned for you.</span></h1>
     <div class="hero-row">
       <div class="copy">
-        <p>Georgia, Azerbaijan, Spain, Portugal, Malaysia and more. Tell us where you'd like to go and we reply with a clear, written quote.</p>
-        <div class="acts"><a class="btn btn-primary" href={url('holidays/')}>Browse holidays <Icon name="arrow" /></a><a class="ulink" href={url('enquire/')}>Plan a trip with us</a></div>
+        <p>Holidays from the UAE to Georgia, Azerbaijan, Spain, Portugal, Malaysia and more. Tell us where you'd like to go and we reply with a clear, written quote.</p>
+        <div class="acts"><a class="btn btn-primary" href={url('holidays/')}>Browse holidays <Icon name="arrow" /></a><a class="ulink" href={url('flights/')}>Ask for a flight</a></div>
       </div>
       <div class="hero-photo"><img src={url('img/q.jpg')} data-par="1" alt="Doha's skyline across the water at dusk" fetchpriority="high"></div>
     </div>
   </div>
+  <div class="wrap">
+    <div class="biz-strip"><div><h2>Flights from the UAE, or any city</h2><p>Send us your route and dates. We reply with the flights and the best fare we can book.</p></div><a class="btn btn-primary" href={url('flights/')}>Ask for a flight <Icon name="arrow" /></a></div>
+    <FlightDeals />
+  </div>
 
-  <section class="sec trend" aria-roledescription="carousel" aria-label="Trending holidays">
-    <div class="wrap"><div class="sec-head reveal"><div><p class="kicker">Holiday packages</p><h2 style="margin-top:10px">Trending holidays</h2></div>
+  {featured.length > 0 && <section class="sec trend" aria-roledescription="carousel" aria-label="Featured holidays">
+    <div class="wrap"><div class="sec-head reveal"><div><p class="kicker">Holiday packages</p><h2 style="margin-top:10px">Featured holidays</h2></div>
       <div class="car-ctl"><button type="button" id="carPause" aria-pressed="false" aria-label="Pause slideshow"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button><button type="button" class="nav2" id="carPrev" aria-label="Previous holidays"><Icon name="back" /></button><button type="button" class="nav2" id="carNext" aria-label="Next holidays"><Icon name="arrow" /></button></div></div></div>
     <div class="embla" id="embla"><div class="embla__container">
-      {trending.map((h) => (
+      {featured.map((h) => (
         <div class="slide" data-off={offFrom(h)} role="group" aria-roledescription="slide"><a href={url(`holidays/${h.slug}/`)}><div class="card">
           <div class="pl"><img src={url(`img/${h.img}.jpg`)} alt={h.alt} draggable="false" loading="lazy"></div>
           <span class="go2" aria-hidden="true"><Icon name="arrow" /></span>
@@ -32,12 +36,12 @@ const cruise = holidays.find((h) => h.uae);
       <div class="slide end" role="group" aria-roledescription="slide"><div class="card"><p class="muted" style="color:var(--deep-muted)">All holidays</p><h3>See every holiday, with filters for destination, nights and month.</h3><a class="btn btn-primary" href={url('holidays/')}>See all holidays <Icon name="arrow" /></a></div></div>
     </div></div>
     <div class="wrap"><div class="car-progress" aria-hidden="true"><i id="carBar"></i></div></div>
-  </section>
+  </section>}
 
   <section class="ways" id="ways" aria-label="Ways to travel">
     <div class="ways-track" id="waysTrack">
       <div class="way">
-        <div><span class="idx">01 / 03</span><h2>Holiday packages</h2><p>Hotels, transfers and tours in one plan. Flights can be added from where you live.</p><a class="btn btn-primary" href={url('holidays/')}>Browse holidays <Icon name="arrow" /></a></div>
+        <div><span class="idx">01 / 03</span><h2>Holiday packages</h2><p>Hotels, transfers and tours in one plan. Flights can be added from the UAE or wherever you live.</p><a class="btn btn-primary" href={url('holidays/')}>Browse holidays <Icon name="arrow" /></a></div>
         <div class="art arch"><img src={url('img/m.jpg')} alt="Kuala Lumpur skyline at night" loading="lazy"></div>
       </div>
       <div class="way">
@@ -45,7 +49,7 @@ const cruise = holidays.find((h) => h.uae);
         <div class="art flight earth" id="earth" role="img" aria-label="The Earth, slowly turning" data-tex={url('globe/earth-2k.jpg')} style={`--tex:url(${url('globe/earth-2k.jpg')})`}></div>
       </div>
       <div class="way">
-        <div><span class="idx">03 / 03</span><h2>UAE experiences</h2>{offline(cruise) ? <><p>Visiting the UAE? Tell us what you'd like to do and we'll plan it with you.</p><a class="btn btn-line" href={url('enquire/')}>Ask us <Icon name="arrow" /></a></> : <><p>Visiting the UAE? Ring in the New Year on a dinner cruise in Dubai Marina: 31 Dec, 10 PM to 1 AM, festive buffet and live shows. From <b class="num" style="color:var(--fg);font-weight:500">{aed(cruise.price)}</b> per person.</p><a class="btn btn-line" href={url(`holidays/${cruise.slug}/`)}>See the cruise <Icon name="arrow" /></a></>}</div>
+        <div><span class="idx">03 / 03</span><h2>UAE experiences</h2><p>Things to do in the UAE, planned with you. See what is open now, or tell us what you'd like to do.</p><a class="btn btn-line" href={url('uae-experiences/')}>See UAE experiences <Icon name="arrow" /></a></div>
         <div class="art"><img src={url('img/pDM.jpg')} alt="Dubai Marina at night, with boats along the water" loading="lazy"></div>
       </div>
     </div>
@@ -58,7 +62,7 @@ const cruise = holidays.find((h) => h.uae);
     <div class="wrap">
       <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 64px;align-items:end">
         <h2>One team, from quote to return flight.</h2>
-        <p class="muted lead" style="max-width:42ch">Every enquiry gets a reference number and a written reply. Nothing is booked or charged until you say yes.</p>
+        <p class="muted lead" style="max-width:42ch">Send us your plans on WhatsApp and we reply with a written quote. Nothing is booked or charged until you say yes.</p>
       </div>
       <div class="steps" id="steps"><span class="bar" id="stepsBar"></span>
         <div class="step reveal"><span class="n">01</span><h3>Send an enquiry</h3><p class="muted">Pick a holiday or tell us your plans.</p></div>
@@ -95,8 +99,11 @@ if (!reduce) {
   gsap.to('#stepsBar', { width: '100%', ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 75%', end: 'bottom 60%', scrub: true } });
 }
 
-/* trending carousel: Embla + autoplay, with a swipe-linked parallax and scale */
-const node = document.getElementById('embla'), slides = [...node.querySelectorAll('.slide')];
+/* featured carousel: absent when nothing is featured */
+const node = document.getElementById('embla');
+if (node) {
+// Embla + autoplay, with a swipe-linked parallax and scale
+const slides = [...node.querySelectorAll('.slide')];
 const auto = reduce ? null : Autoplay({ delay: 4200, stopOnInteraction: false, stopOnMouseEnter: matchMedia('(hover: hover)').matches, stopOnFocusIn: true });
 const embla = EmblaCarousel(node, { align: 'start', containScroll: 'trimSnaps', duration: reduce ? 20 : 34 }, auto ? [auto] : []);
 const big = matchMedia('(min-width: 861px)'), bar = document.getElementById('carBar'), prev = document.getElementById('carPrev'), next = document.getElementById('carNext'), pz = document.getElementById('carPause');
@@ -129,4 +136,5 @@ else {
   new IntersectionObserver((es) => es.forEach((e) => { if (pz.getAttribute('aria-pressed') !== 'true') e.isIntersecting ? auto.play() : auto.stop(); }), { threshold: 0.4 }).observe(node);
 }
 tween(); btns();
+}
 </script>

@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import holidays from '../data/holidays.json';
-import { url } from '../lib/site.js';
-const names = Object.fromEntries(holidays.map((h) => [h.slug, `${h.name} (${h.country})`]));
+import { url, hasPage } from '../lib/site.js';
+const names = Object.fromEntries(holidays.filter(hasPage).map((h) => [h.slug, `${h.name} (${h.country})`]));
 ---
 <Base title="Enquire" noindex description="Tell us about your trip and we reply with a written quote.">
   <script type="application/json" id="hol" set:html={JSON.stringify(names)}></script>
@@ -28,7 +28,7 @@ const names = Object.fromEntries(holidays.map((h) => [h.slug, `${h.name} (${h.co
       <p class="kicker">Enquiry ready</p>
       <h1 id="doneH">Thanks. Your enquiry is ready.</h1>
       <div class="refline"><div><div class="muted" style="font-size:14px">Your reference</div><b class="num" id="ref"></b></div><button class="btn btn-line btn-sm" type="button" id="copyRef" style="margin-left:auto">Copy</button></div>
-      <ol class="next"><li>WhatsApp opens with your enquiry and reference ready. Press send so it reaches us.</li><li>We reply with a written quote.</li><li>Nothing is booked or charged until you confirm.</li></ol>
+      <ol class="next"><li>WhatsApp opens with your enquiry and reference ready. Press send so it reaches us: nothing is sent or saved before that.</li><li>We reply with a written quote.</li><li>Nothing is booked or charged until you confirm.</li></ol>
       <div style="display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center"><a class="btn btn-primary" id="waBtn" target="_blank" rel="noopener"><Icon name="chat" size={20} /> Send on WhatsApp</a><button class="ulink" type="button" id="editBtn">Change my enquiry</button><a class="ulink" href={url()}>Back to home</a></div>
     </section>
   </div></div>
